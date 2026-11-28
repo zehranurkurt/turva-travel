@@ -1,0 +1,19 @@
+---
+interface Props { baslik: string; aciklama?: string; ustBaslik?: string; yol: { ad: string; url?: string }[] }
+const { baslik, aciklama, ustBaslik, yol } = Astro.props;
+---
+<section class="sayfa-bas zemin-lacivert">
+  <div class="kap">
+    <div class="sayfa-bas-ic">
+      <nav class="yol" aria-label="Sayfa yolu">
+        <ol>
+          {yol.map((y) => <li>{y.url ? <a href={y.url}>{y.ad}</a> : <span aria-current="page">{y.ad}</span>}</li>)}
+        </ol>
+      </nav>
+      {ustBaslik && <span class="ust-baslik">{ustBaslik}</span>}
+      <h1>{baslik}</h1>
+      {aciklama && <p class="giris-lead">{aciklama}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

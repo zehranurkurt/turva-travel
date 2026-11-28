@@ -1,0 +1,71 @@
+---
+import Temel from "../layouts/Temel.astro";
+import SayfaBasligi from "../components/SayfaBasligi.astro";
+import Ekle from "../components/Ekle.astro";
+import { site } from "../lib/veri";
+const yol = [{ ad: "Ana Sayfa", url: "/" }, { ad: "KVKK Aydınlatma Metni" }];
+---
+<Temel
+  baslik="KVKK Aydınlatma Metni"
+  aciklama={`${site.marka} kişisel verilerin korunması aydınlatma metni: hangi verileri, hangi amaçla işlediğimiz ve haklarınız.`}
+  yol={yol}
+>
+  <SayfaBasligi yol={yol} baslik="Kişisel verilerin korunması aydınlatma metni" />
+  <section class="bolum">
+    <div class="kap">
+      <article class="metin" style="margin-inline: auto">
+        <p class="not-kutu"><strong>Taslak metin.</strong> Bu metin yayına alınmadan önce bir hukuk danışmanı tarafından kontrol edilmelidir.</p>
+
+        <h2>1. Veri sorumlusu</h2>
+        <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında veri sorumlusu <strong>{site.unvan}</strong>'dir ("Turva Travel").</p>
+        <ul>
+          <li>Adres: <Ekle deger={site.adres} /></li>
+          <li>Vergi dairesi ve numarası: {site.vergiDairesi} · {site.vergiNo}</li>
+          <li>MERSİS numarası: <Ekle deger={site.mersisNo} /></li>
+          <li>E-posta: <Ekle deger={site.kvkkEposta || site.eposta} /></li>
+        </ul>
+
+        <h2>2. İşlediğimiz kişisel veriler</h2>
+        <ul>
+          <li><strong>Kimlik:</strong> ad, soyad, T.C. kimlik numarası, doğum tarihi, pasaport bilgileri</li>
+          <li><strong>İletişim:</strong> telefon numarası, e-posta adresi, adres</li>
+          <li><strong>Seyahat ve rezervasyon:</strong> tercih ettiğiniz program, oda tipi, uçuş ve konaklama bilgileri</li>
+          <li><strong>Finansal:</strong> ödeme ve fatura bilgileri</li>
+          <li><strong>Görsel:</strong> vize başvurusu için vesikalık fotoğraf</li>
+          <li><strong>Özel nitelikli veriler:</strong> aşı bilgileri ve kayıt sırasında bildirdiğiniz sağlık durumu; umre ve hac hizmetinin niteliği gereği dinî inanca ilişkin olabilecek bilgiler</li>
+        </ul>
+        <p>Web sitemizdeki formlarda yalnızca adınız, telefon numaranız, ilgilendiğiniz program, kişi sayısı ve isteğe bağlı mesajınız alınır. Bu bilgiler form gönderim hizmeti aracılığıyla şirket e-posta adresimize iletilir.</p>
+        <p>Web sitemizin ziyaret istatistikleri (hangi sayfaların kaç kez görüntülendiği, ziyaretçinin ülkesi, cihaz ve tarayıcı türü) çerez kullanılmadan ve kimliğinizi belirlemeden, toplu olarak ölçülür.</p>
+
+        <h2>3. İşleme amaçları</h2>
+        <ul>
+          <li>Talep ve sorularınıza yanıt vermek, sizi geri aramak</li>
+          <li>Ön kayıt, rezervasyon ve tur sözleşmesini kurmak ve yerine getirmek</li>
+          <li>Vize, uçuş, konaklama ve transfer işlemlerini yürütmek</li>
+          <li>Yasal yükümlülüklerimizi yerine getirmek (turizm, vergi ve tüketici mevzuatı)</li>
+          <li>Açık rızanız olması halinde kampanya ve yeni programlar hakkında bilgi vermek</li>
+        </ul>
+
+        <h2>4. Hukuki sebepler</h2>
+        <p>Kişisel verileriniz KVKK'nın 5. maddesinde yer alan; sözleşmenin kurulması ve ifası, hukuki yükümlülüğün yerine getirilmesi, bir hakkın tesisi, kullanılması veya korunması ve meşru menfaat hukuki sebeplerine dayanılarak işlenir. Pazarlama amaçlı iletişim yalnızca açık rızanızla yapılır. Özel nitelikli kişisel veriler KVKK'nın 6. maddesindeki şartlara uygun olarak işlenir.</p>
+
+        <h2>5. Aktarım</h2>
+        <p>Kişisel verileriniz, hizmetin sunulması için gerekli olduğu ölçüde şu taraflara aktarılabilir:</p>
+        <ul>
+          <li>Yurt içinde: havayolu şirketleri, sigorta şirketleri, hac ve yurtdışı turları için anlaşmalı acentalar, muhasebe ve hukuk danışmanları, yetkili kamu kurum ve kuruluşları</li>
+          <li>Yurt dışında: Suudi Arabistan'daki yetkili makamlar (vize işlemleri), oteller ve transfer firmaları ile e-posta, form gönderimi (Web3Forms), ziyaret istatistiği (Umami) ve bulut hizmeti sağlayıcıları</li>
+        </ul>
+        <p>Yurt dışına aktarım KVKK'nın 9. maddesindeki şartlara uygun olarak yapılır.</p>
+
+        <h2>6. Toplama yöntemi</h2>
+        <p>Kişisel verileriniz web sitemizdeki formlar, WhatsApp, telefon, e-posta ve ofisimizde yüz yüze görüşmeler aracılığıyla, otomatik ya da kısmen otomatik yollarla toplanır.</p>
+
+        <h2>7. Haklarınız</h2>
+        <p>KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, otomatik sistemlerle analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle uğradığınız zararın giderilmesini talep etme haklarına sahipsiniz.</p>
+
+        <h2>8. Başvuru</h2>
+        <p>Haklarınıza ilişkin taleplerinizi yazılı olarak {site.adres ? `${site.adres} adresimize` : "adresimize"} ya da <Ekle deger={site.kvkkEposta || site.eposta} etiket="e-posta" /> adresine iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>
+      </article>
+    </div>
+  </section>
+</Temel>

@@ -1,0 +1,44 @@
+{
+  "sira": 6,
+  "ornek": false,
+  "baslik": "Irak Turu",
+  "kisaAciklama": "Bağdat, Kerbela ve Necef'i kapsayan 6 günlük Irak turu.",
+  "aciklama": "Abbasilerin başkenti Bağdat ile Kerbela ve Necef'i kapsayan 6 günlük Irak turu.",
+  "sure": "6 gün",
+  "sehirler": [
+    "Bağdat",
+    "Kerbela",
+    "Necef"
+  ],
+  "tarihler": [
+    {
+      "etiket": "",
+      "gidis": "2027-04-16",
+      "donus": "2027-04-21"
+    }
+  ],
+  "fiyatlar": [
+    1150,
+    1100
+  ],
+  "paraBirimi": "USD",
+  "konaklama": "4 yıldızlı oteller",
+  "onecikanlar": [],
+  "guzergah": [
+    "Bağdat'a varış (16 Nisan 2027)",
+    "Bağdat → Kerbela (19 Nisan 2027)",
+    "Kerbela → Necef (20 Nisan 2027)",
+    "Necef'ten dönüş (21 Nisan 2027)"
+  ],
+  "tanitim": [],
+  "program": [],
+  "dahil": [],
+  "haric": [],
+  "notlar": [],
+  "fotolar": [
+    {
+      "dosya": "irak-necef",
+      "aciklama": "Necef"
+    }
+  ]
+}

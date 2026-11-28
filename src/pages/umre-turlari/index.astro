@@ -1,0 +1,140 @@
+---
+import Temel from "../../layouts/Temel.astro";
+import SayfaBasligi from "../../components/SayfaBasligi.astro";
+import ProgramKarti from "../../components/ProgramKarti.astro";
+import IletisimBandi from "../../components/IletisimBandi.astro";
+import Ikon from "../../components/Ikon.astro";
+import { turlar, waLink, kategoriAdi } from "../../lib/veri";
+import type { Kategori } from "../../lib/veri";
+
+const aylar = [...new Map(turlar.map((t) => [t.gidis.slice(0, 7), t.ay])).entries()];
+const yol = [{ ad: "Ana Sayfa", url: "/" }, { ad: "Umre Turları" }];
+const enDusuk = Math.min(...turlar.map((t) => t.enDusukFiyat));
+// Yalnızca sitede programı olan türler filtrede görünür.
+const kategoriler = [...new Set(turlar.map((t) => t.kategori))] as Kategori[];
+---
+<Temel
+  baslik="Umre Turları ve Fiyatları"
+  aciklama="Umre turları: tarihler, oteller ve oda tipine göre kişi başı fiyatlar, gün gün programlar."
+  yol={yol}
+>
+  <SayfaBasligi
+    yol={yol}
+    ustBaslik="Umre programları"
+    baslik="Umre turları"
+    aciklama={`${turlar.length} program. Kişi başı fiyatlar ${new Intl.NumberFormat("tr-TR").format(enDusuk)} $'dan başlıyor. Size uygun tarihi ve oteli seçin, detaylar için programa tıklayın.`}
+  />
+
+  <section class="bolum zemin-krem" style="padding-top: 40px">
+    <div class="kap liste-duzen">
+      <details class="filtre-kutu" id="filtre-kutu" open>
+        <summary><span style="display:inline-flex;align-items:center;gap:10px"><Ikon ad="filtre" />Programları süzün</span><Ikon ad="asagi" /></summary>
+        <form class="filtre-ic" id="filtre-form">
+          {kategoriler.length > 1 && (
+            <fieldset class="filtre-grup">
+              <legend>Program türü</legend>
+              <div class="cipler">
+                {kategoriler.map((k) => <label class="cip"><input type="checkbox" name="tur" value={k} id={`t-${k}`} /><span>{kategoriAdi[k]}</span></label>)}
+              </div>
+            </fieldset>
+          )}
+          <div class="filtre-grup">
+            <label for="f-ay">Gidiş ayı</label>
+            <select class="secim" id="f-ay" name="ay">
+              <option value="">Tüm aylar</option>
+              {aylar.map(([kod, ad]) => <option value={kod}>{ad}</option>)}
+            </select>
+          </div>
+          <fieldset class="filtre-grup">
+            <legend>Süre</legend>
+            <div class="cipler">
+              <label class="cip"><input type="radio" name="sure" value="" id="s-tumu" checked /><span>Tümü</span></label>
+              <label class="cip"><input type="radio" name="sure" value="kisa" id="s-kisa" /><span>12 gün ve altı</span></label>
+              <label class="cip"><input type="radio" name="sure" value="uzun" id="s-uzun" /><span>13 gün ve üzeri</span></label>
+            </div>
+          </fieldset>
+          <div class="filtre-grup">
+            <label for="f-fiyat">Kişi başı fiyat (4 kişilik oda)</label>
+            <select class="secim" id="f-fiyat" name="fiyat">
+              <option value="">Tüm fiyatlar</option>
+              <option value="0-1500">1.500 $ altı</option>
+              <option value="1500-2000">1.500 – 2.000 $</option>
+              <option value="2000-999999">2.000 $ ve üzeri</option>
+            </select>
+          </div>
+          <button class="temizle" type="reset">Filtreleri temizleyin</button>
+        </form>
+      </details>
+
+      <div style="min-width: 0">
+        <div class="liste-ust">
+          <p id="sonuc-sayi" aria-live="polite">{turlar.length} program</p>
+          <label for="f-sira">Sırala
+            <select class="secim" id="f-sira">
+              <option value="tarih">Tarihe göre</option>
+              <option value="fiyat">Fiyata göre (artan)</option>
+            </select>
+          </label>
+        </div>
+        <div class="program-grid tek-sutun" id="program-liste">
+          {turlar.map((t) => <ProgramKarti tur={t} />)}
+        </div>
+        <div class="bos-durum" id="bos-durum" hidden>
+          <h2>Bu seçimlere uyan program yok</h2>
+          <p>Filtreleri değiştirin ya da bize yazın; size uygun tarihi birlikte bulalım.</p>
+          <div class="btn-satir">
+            <button class="btn btn-cizgi" type="button" id="bos-temizle">Filtreleri temizleyin</button>
+            <a class="btn btn-ana" href={waLink("Merhaba, size uygun bir umre tarihi arıyorum.")} data-wa="Merhaba, size uygun bir umre tarihi arıyorum."><Ikon ad="wa" />WhatsApp'tan sorun</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <IletisimBandi konu="Umre" waMesaj="Merhaba, umre programlarınız hakkında bilgi almak istiyorum." />
+
+  <script is:inline>
+  (function () {
+    var kutu = document.getElementById("filtre-kutu");
+    if (window.matchMedia("(max-width: 999px)").matches) kutu.open = false;
+
+    var form = document.getElementById("filtre-form");
+    var liste = document.getElementById("program-liste");
+    var kartlar = Array.prototype.slice.call(liste.querySelectorAll(".program"));
+    var sayi = document.getElementById("sonuc-sayi");
+    var bos = document.getElementById("bos-durum");
+    var sira = document.getElementById("f-sira");
+
+    function uygula() {
+      var turler = Array.prototype.slice.call(form.querySelectorAll('input[name="tur"]:checked')).map(function (i) { return i.value; });
+      var ay = form.ay.value;
+      var sure = form.sure.value;
+      var aralik = form.fiyat.value ? form.fiyat.value.split("-").map(Number) : null;
+      var gorunen = 0;
+      kartlar.forEach(function (k) {
+        var d = k.dataset, gun = Number(d.gun), f = Number(d.fiyat);
+        var uygun =
+          (!turler.length || turler.indexOf(d.tur) > -1) &&
+          (!ay || d.ay === ay) &&
+          (!sure || (sure === "kisa" ? gun <= 12 : gun >= 13)) &&
+          (!aralik || (f >= aralik[0] && f < aralik[1]));
+        k.hidden = !uygun;
+        if (uygun) gorunen++;
+      });
+      sayi.textContent = gorunen + " program";
+      bos.hidden = gorunen > 0;
+      liste.hidden = gorunen === 0;
+    }
+    function sirala() {
+      var alan = sira.value;
+      kartlar.sort(function (a, b) {
+        return alan === "fiyat" ? Number(a.dataset.fiyat) - Number(b.dataset.fiyat) : a.dataset.tarih.localeCompare(b.dataset.tarih);
+      }).forEach(function (k) { liste.appendChild(k); });
+    }
+    form.addEventListener("change", uygula);
+    form.addEventListener("reset", function () { setTimeout(uygula, 0); });
+    sira.addEventListener("change", sirala);
+    document.getElementById("bos-temizle").addEventListener("click", function () { form.reset(); });
+  })();
+  </script>
+</Temel>

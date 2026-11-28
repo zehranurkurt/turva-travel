@@ -1,0 +1,73 @@
+{
+  "sira": 3,
+  "ornek": false,
+  "baslik": "Mısır Kahire İskenderiye Turu",
+  "kisaAciklama": "Kahire, İskenderiye ve Şarm El-Şeyh'i kapsayan Mısır turu.",
+  "aciklama": "Fatımilerin kurduğu, bin yılı aşkın süredir İslam dünyasının merkezlerinden olan Kahire'den Büyük İskender'in şehri İskenderiye'ye, oradan Kızıldeniz kıyısındaki Şarm El-Şeyh'e uzanan bir Mısır yolculuğu.",
+  "sure": "7 gün",
+  "sehirler": [
+    "Kahire",
+    "İskenderiye",
+    "Şarm El-Şeyh"
+  ],
+  "tarihler": [
+    {
+      "etiket": "",
+      "gidis": "2026-11-13",
+      "donus": "2026-11-19"
+    },
+    {
+      "etiket": "Sömestr",
+      "gidis": "2027-01-23",
+      "donus": "2027-01-29"
+    }
+  ],
+  "fiyatlar": [
+    1390,
+    1350,
+    1290
+  ],
+  "paraBirimi": "USD",
+  "konaklama": "4 yıldızlı oteller",
+  "onecikanlar": [],
+  "guzergah": [
+    "Kahire'ye varış",
+    "Kahire → İskenderiye",
+    "İskenderiye → Şarm El-Şeyh",
+    "Şarm El-Şeyh'ten dönüş"
+  ],
+  "tanitim": [
+    {
+      "baslik": "Mısır",
+      "metin": "Nil Nehri çevresinde MÖ 3150 civarında Kral Narmer ile birleşen, 3000 yıldan fazla süren firavunlar dönemiyle başlayan köklü bir medeniyettir. Antik Çağ'daki yazı, tarım ve organize din gelişmeleriyle şekillenen bu yapı; Pers, Yunan, Roma, İslam ve Osmanlı (1517-1914) egemenlikleri sonrası 1953'te cumhuriyet olmuştur."
+    },
+    {
+      "baslik": "Kahire",
+      "metin": "969 yılında Fatımiler tarafından Nil kıyısında kurulan, 1000 yıldan fazla süredir İslam dünyasının ve Mısır'ın merkezi olan tarihi bir şehirdir. Eski Kahire (Kıpti), İslam dönemi eserleri ve 19. yy modern yapılarıyla, 1979'dan beri UNESCO Dünya Mirası listesindeki zengin bir kültürel mirasa ve tarihi dokuya sahiptir."
+    },
+    {
+      "baslik": "İskenderiye",
+      "metin": "MÖ 331'de Büyük İskender tarafından kurulan İskenderiye, antik dünyanın en önemli bilim, kültür ve ticaret merkezi (ünlü İskenderiye Kütüphanesi ve Feneri ile) olarak parladı. Ptolemaios Hanedanlığı, Roma ve Bizans yönetimlerinin ardından 641'de Arap-İslam hakimiyetine giren şehir, 19. yüzyılda Kavalalı Mehmed Ali Paşa döneminde modern bir liman kenti olarak yeniden doğdu."
+    },
+    {
+      "baslik": "Şarm El-Şeyh",
+      "metin": "Sina Yarımadası'nın güneyinde yer alan Şarm El-Şeyh, 20. yüzyıla kadar küçük bir balıkçı köyüyken, 1967-1982 arası İsrail işgali döneminde turizm merkezine dönüştü. Mısır'a geçtikten sonra \"Barış Şehri\" olarak uluslararası konferanslara ev sahipliği yapan popüler bir tatil beldesi (deniz-kum-güneş) haline geldi."
+    }
+  ],
+  "program": [],
+  "dahil": [],
+  "haric": [],
+  "notlar": [
+    "Ağustos ayında da kalkışımız var. Tarih için bize sorun."
+  ],
+  "fotolar": [
+    {
+      "dosya": "misir-piramitler",
+      "aciklama": "Gize piramitleri"
+    },
+    {
+      "dosya": "misir-kahire",
+      "aciklama": "Kahire, İbn Tolun Camii"
+    }
+  ]
+}

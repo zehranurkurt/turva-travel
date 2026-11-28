@@ -1,0 +1,52 @@
+---
+import type { Tur } from "../lib/veri";
+import { kategoriAdi, fiyat, tlKarsilik, yil, waLink, tarihGunAy } from "../lib/veri";
+import TarihHat from "./TarihHat.astro";
+import Ikon from "./Ikon.astro";
+interface Props { tur: Tur }
+const { tur } = Astro.props;
+const rozet = { standart: "rozet-standart", luks: "rozet-luks", ozel: "rozet-ozel" }[tur.kategori];
+const mesaj = `Merhaba, ${tarihGunAy(tur.gidis)} ${yil(tur.gidis)} tarihli ${tur.baslik} hakkında bilgi almak istiyorum.`;
+const ayKodu = tur.gidis.slice(0, 7);
+---
+<article
+  class="program"
+  data-tur={tur.kategori}
+  data-ay={ayKodu}
+  data-gun={tur.gun}
+  data-fiyat={tur.enDusukFiyat}
+  data-tarih={tur.gidis}
+>
+  <div class="program-sol">
+    <div class="program-ust">
+      <span class:list={["rozet", rozet]}>{kategoriAdi[tur.kategori]}</span>
+      <span class="kalkis"><Ikon ad="saat" />{tur.gun} gün · {yil(tur.gidis)}</span>
+      {tur.ornek && <span class="ornek">Örnek</span>}
+    </div>
+    <div>
+      <h3><a href={tur.url} style="color: inherit; text-decoration: none">{tur.baslik}</a></h3>
+      <p class="program-aciklama">{tur.kisaAciklama}</p>
+    </div>
+    <TarihHat gidis={tur.gidis} donus={tur.donus} gun={tur.gun} />
+    <dl class="oteller-kisa">
+      {tur.konaklamaDetay.map(({ otel, gece }) => (
+        <div>
+          <dt>{otel.sehir}</dt>
+          <dd>{otel.tanim} · {gece} gece{otel.mesafeM > 0 && ` · ~${otel.mesafeM} m`}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <div class="program-sag">
+    <div class="fiyatlar" aria-label="Oda tipine göre kişi başı fiyatlar">
+      <div><small>4 kişilik</small><strong>{fiyat(tur.fiyatlar.dortlu, tur.paraBirimi)}</strong><span class="tl">{tlKarsilik(tur.fiyatlar.dortlu, tur.paraBirimi)}</span></div>
+      <div><small>3 kişilik</small><strong>{fiyat(tur.fiyatlar.uclu, tur.paraBirimi)}</strong><span class="tl">{tlKarsilik(tur.fiyatlar.uclu, tur.paraBirimi)}</span></div>
+      <div><small>2 kişilik</small><strong>{fiyat(tur.fiyatlar.ikili, tur.paraBirimi)}</strong><span class="tl">{tlKarsilik(tur.fiyatlar.ikili, tur.paraBirimi)}</span></div>
+    </div>
+    <p class="fiyat-not">Kişi başı fiyat. Uçak, otel, yemek, transfer ve ziyaretler dahil.{tur.paraBirimi !== "TRY" && " TL karşılığı günün kuruna göre yaklaşıktır."}</p>
+    <div class="program-btn">
+      <a class="btn btn-ana" href={tur.url}>Programı inceleyin</a>
+      <a class="btn btn-cizgi" href={waLink(mesaj)} data-wa={mesaj}><Ikon ad="wa" />WhatsApp'tan sorun</a>
+    </div>
+  </div>
+</article>

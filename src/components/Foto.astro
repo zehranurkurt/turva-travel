@@ -1,0 +1,35 @@
+---
+// dosya bir ad ise public/foto/{dosya}-800.webp ve -1600.webp gösterilir.
+// Yönetim panelinden yüklenen görseller "/foto/yuklenen/x.webp" gibi tam yol olarak gelir ve olduğu gibi kullanılır.
+// dosya verilmezse yer tutucu kutu çıkar.
+interface Props {
+  kod?: string;
+  dosya?: string;
+  aciklama: string;
+  class?: string;
+  oncelikli?: boolean;
+  konum?: string;
+  sizes?: string;
+}
+const { kod = "", dosya, aciklama, class: sinif, oncelikli = false, konum, sizes = "(min-width: 980px) 50vw, 100vw" } = Astro.props;
+const yol = dosya?.includes("/");
+---
+{dosya ? (
+  <div class:list={["foto", "foto-gercek", sinif]}>
+    <img
+      src={yol ? dosya : `/foto/${dosya}-1600.webp`}
+      srcset={yol ? undefined : `/foto/${dosya}-800.webp 800w, /foto/${dosya}-1600.webp 1600w`}
+      sizes={yol ? undefined : sizes}
+      alt={aciklama}
+      loading={oncelikli ? "eager" : "lazy"}
+      fetchpriority={oncelikli ? "high" : undefined}
+      decoding="async"
+      style={konum ? `object-position: ${konum}` : undefined}
+    />
+  </div>
+) : (
+  <div class:list={["foto", sinif]} role="img" aria-label={`Fotoğraf yer tutucusu: ${aciklama}`}>
+    <svg aria-hidden="true"><use href="#sembol"/></svg>
+    <p class="foto-not"><b>{kod}</b> {aciklama}</p>
+  </div>
+)}

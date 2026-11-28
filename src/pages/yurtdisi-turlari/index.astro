@@ -1,0 +1,67 @@
+---
+import Temel from "../../layouts/Temel.astro";
+import SayfaBasligi from "../../components/SayfaBasligi.astro";
+import IletisimBandi from "../../components/IletisimBandi.astro";
+import Foto from "../../components/Foto.astro";
+import Ikon from "../../components/Ikon.astro";
+import { yurtdisiTurlar, fiyat, tlKarsilik, tarihGunAy, yil } from "../../lib/veri";
+
+const yol = [{ ad: "Ana Sayfa", url: "/" }, { ad: "Yurtdışı Turları" }];
+---
+<Temel
+  baslik="Yurtdışı Turları: Tanzanya, Zanzibar, Mısır, Kudüs, Balkanlar, Irak ve Suudi Arabistan"
+  aciklama="Yurtdışı turları: Tanzanya safari, Zanzibar, Mısır, Kudüs, Balkanlar, Irak ve Suudi Arabistan. Tarihler, kişi başı fiyatlar ve programlar."
+  yol={yol}
+  waMesaj="Merhaba, yurtdışı turlarınız hakkında bilgi almak istiyorum."
+  gorsel={yurtdisiTurlar[0]?.fotolar[0]?.dosya}
+>
+  <SayfaBasligi
+    yol={yol}
+    ustBaslik="Yurtdışı turları"
+    baslik="Yurtdışı turları"
+    aciklama="Yurtdışı turlarımızı güvendiğimiz anlaşmalı acentalarla düzenliyoruz. Tarihleri ve fiyatları aşağıda bulabilir, kayıt için talebinizi bırakabilirsiniz."
+  />
+
+  <section class="bolum zemin-krem">
+    <div class="kap">
+      <div class="rota-grid" style="gap: 24px">
+        {yurtdisiTurlar.map((t) => (
+          <article class="rota">
+            <Foto dosya={t.fotolar[0]?.dosya} aciklama={t.fotolar[0]?.aciklama ?? t.baslik} sizes="(min-width: 980px) 33vw, (min-width: 560px) 50vw, 100vw" />
+            <div class="rota-ic" style="padding: 22px; gap: 10px">
+              <p class="otel-sehir"><span>{t.sehirler.join(" · ")}</span>{t.ornek && <span class="ornek">Örnek</span>}</p>
+              <h2 style="font-size: 24px">{t.baslik}</h2>
+              <p>{t.kisaAciklama}</p>
+              <p style="font-family: var(--font-baslik); font-size: 16px; color: var(--tas)">
+                {t.sure}
+                {t.yaklasanTarihler[0] && <> · {t.yaklasanTarihler.map((d) => `${tarihGunAy(d.gidis)} ${yil(d.gidis)}`).join(", ")}</>}
+              </p>
+              <p style="font-family: var(--font-baslik); font-size: 18px; color: var(--lacivert); font-weight: 700">
+                {t.enDusukFiyat === null ? "Fiyat için bize sorun" : `Kişi başı ${fiyat(t.enDusukFiyat, t.paraBirimi)}${t.fiyatlar.length > 1 ? "'dan başlayan" : ""}`}
+                {t.enDusukFiyat !== null && <span class="tl">{tlKarsilik(t.enDusukFiyat, t.paraBirimi)}</span>}
+              </p>
+              <a class="metin-link" href={t.url}>Programı ve detayları görün <Ikon ad="ok" /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="h-surec">
+    <div class="kap">
+      <div class="bolum-bas">
+        <span class="ust-baslik">Nasıl işliyor</span>
+        <h2 id="h-surec">Yurtdışı turlarında süreç</h2>
+      </div>
+      <ol class="surec">
+        <li style="background: var(--krem)"><h3>Talebinizi iletin</h3><p>İlgilendiğiniz turu ve kişi sayısını bize yazın.</p></li>
+        <li style="background: var(--krem)"><h3>Tarih ve fiyat</h3><p>Uygun tarihleri ve güncel fiyatı size iletelim.</p></li>
+        <li style="background: var(--krem)"><h3>Kayıt</h3><p>Kayıt ve vize işlemlerinde yanınızda olalım.</p></li>
+        <li style="background: var(--krem)"><h3>Yolculuk</h3><p>Tur boyunca muhatabınız Turva ekibi olsun.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <IletisimBandi konu="Yurtdışı" waMesaj="Merhaba, yurtdışı turlarınız hakkında bilgi almak istiyorum." />
+</Temel>

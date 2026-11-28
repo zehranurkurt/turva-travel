@@ -1,0 +1,312 @@
+# Turva Travel yönetim paneli (Sveltia CMS) ayarları.
+# Panel: https://turvatravel.com/admin/
+# Panelde yapılan her kayıt GitHub deposuna işlenir; site birkaç dakika içinde kendiliğinden yeniden yayınlanır.
+
+backend:
+  name: github
+  repo: zehranurkurt/turva-travel
+  branch: main
+  commit_messages:
+    create: "Yeni: {{collection}} · {{slug}}"
+    update: "Güncelleme: {{collection}} · {{slug}}"
+    delete: "Silindi: {{collection}} · {{slug}}"
+    uploadMedia: "Görsel yüklendi: {{path}}"
+    deleteMedia: "Görsel silindi: {{path}}"
+
+site_url: https://turvatravel.com
+display_url: https://turvatravel.com
+logo_url: /favicon.svg
+
+media_folder: public/foto/yuklenen
+public_folder: /foto/yuklenen
+
+# Yüklenen fotoğraflar otomatik olarak küçültülür ve WebP'ye çevrilir.
+media_libraries:
+  default:
+    config:
+      max_file_size: 20000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  # ------------------------------------------------------------------ UMRE
+  - name: umre
+    label: Umre Turları
+    label_singular: Umre Turu
+    description: Her kayıt bir umre programıdır. Gidiş tarihi geçen programlar siteden kendiliğinden kalkar.
+    folder: src/data/umre
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: baslik
+    slug: "{{slug}}-{{fields.gidis}}"
+    summary: "{{baslik}} · {{gidis}}"
+    sortable_fields: [gidis, baslik]
+    fields:
+      - { label: Program adı, name: baslik, widget: string, hint: "Örn. Ramazan Umresi. Yıl sitede otomatik eklenir." }
+      - label: Program türü
+        name: kategori
+        widget: select
+        default: standart
+        options:
+          - { label: Standart, value: standart }
+          - { label: Lüks, value: luks }
+          - { label: Özel dönem, value: ozel }
+      - { label: Ana sayfada göster, name: oneCikan, widget: boolean, default: true }
+      - { label: Gidiş tarihi, name: gidis, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+      - { label: Dönüş tarihi, name: donus, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+      - { label: Kısa açıklama, name: kisaAciklama, widget: text, hint: "Kartlarda ve arama sonuçlarında görünür. 1-2 cümle." }
+      - { label: Bilgi notu, name: taslakNotu, widget: string, required: false, hint: "İsteğe bağlı. Program sayfasının başında kutu içinde görünür. Örn. 'Kesin dönüş tarihi Aralık'ta belli olacak.'" }
+      - label: Konaklama
+        name: konaklama
+        widget: list
+        hint: "Otel adları sitede yazmaz; Ayarlar → Oteller'deki tanımlar görünür."
+        fields:
+          - label: Otel
+            name: otel
+            widget: relation
+            collection: ayarlar
+            file: oteller
+            search_fields: ["oteller.*.tanim"]
+            value_field: "oteller.*.id"
+            display_fields: ["oteller.*.sehir", "oteller.*.tanim"]
+          - { label: Gece, name: gece, widget: number, value_type: int, min: 1 }
+      - label: Kişi başı fiyatlar
+        name: fiyatlar
+        widget: object
+        fields:
+          - { label: 4 kişilik oda, name: dortlu, widget: number, value_type: int }
+          - { label: 3 kişilik oda, name: uclu, widget: number, value_type: int }
+          - { label: 2 kişilik oda, name: ikili, widget: number, value_type: int }
+      - label: Para birimi
+        name: paraBirimi
+        widget: select
+        default: USD
+        options:
+          - { label: "Dolar ($)", value: USD }
+          - { label: "Euro (€)", value: EUR }
+          - { label: "Türk lirası (₺)", value: TRY }
+      - label: Fiyat notları
+        name: fiyatNotlari
+        widget: list
+        required: false
+        field: { label: Not, name: not, widget: string }
+      - label: Gün gün program
+        name: program
+        widget: list
+        summary: "{{fields.gun}} · {{fields.baslik}}"
+        fields:
+          - { label: Gün, name: gun, widget: string, hint: "Örn. 1. Gün ya da 8–13. Gün" }
+          - { label: Başlık, name: baslik, widget: string }
+          - { label: Açıklama, name: aciklama, widget: text }
+      - label: Fiyata dahil olanlar
+        name: dahil
+        widget: list
+        required: false
+        hint: "Boş bırakılırsa Ayarlar → Varsayılan listeler kullanılır."
+        field: { label: Madde, name: madde, widget: string }
+      - label: Fiyata dahil olmayanlar
+        name: haric
+        widget: list
+        required: false
+        hint: "Boş bırakılırsa Ayarlar → Varsayılan listeler kullanılır."
+        field: { label: Madde, name: madde, widget: string }
+      - { label: Paylaşım görseli, name: gorsel, widget: image, required: false, hint: "WhatsApp'ta paylaşıldığında görünen fotoğraf. Boş bırakılırsa Mescid-i Nebevi fotoğrafı kullanılır." }
+      - { label: "'Örnek program' etiketi göster", name: ornek, widget: boolean, default: false }
+
+  # ------------------------------------------------------------- YURTDIŞI
+  - name: yurtdisi
+    label: Yurtdışı Turları
+    label_singular: Yurtdışı Turu
+    description: Her kayıt bir yurtdışı turudur. Geçmiş tarihler sitede kendiliğinden gizlenir; tur sayfası kalır.
+    folder: src/data/yurtdisi
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: baslik
+    slug: "{{slug}}"
+    summary: "{{sira}}. {{baslik}}"
+    sortable_fields: [sira, baslik]
+    fields:
+      - { label: Tur adı, name: baslik, widget: string }
+      - { label: Sıra, name: sira, widget: number, value_type: int, default: 10, hint: "Listede kaçıncı sırada görüneceği. Küçük sayı önce." }
+      - { label: Kısa açıklama, name: kisaAciklama, widget: text, hint: "Kartlarda görünür. 1 cümle." }
+      - { label: Tanıtım yazısı, name: aciklama, widget: text }
+      - { label: Süre, name: sure, widget: string, hint: "Örn. 7 gün" }
+      - label: Şehirler
+        name: sehirler
+        widget: list
+        field: { label: Şehir, name: sehir, widget: string }
+      - label: Tarihler
+        name: tarihler
+        widget: list
+        required: false
+        summary: "{{fields.gidis}} → {{fields.donus}}"
+        fields:
+          - { label: Etiket, name: etiket, widget: string, required: false, hint: "İsteğe bağlı. Örn. Sömestr, Yaz tatili" }
+          - { label: Gidiş, name: gidis, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+          - { label: Dönüş, name: donus, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+      - label: Kişi başı fiyatlar
+        name: fiyatlar
+        widget: list
+        required: false
+        hint: "Boş bırakılırsa 'Fiyat için bize sorun' yazar. Birden fazla fiyat girilirse en düşüğü '...dan başlayan' olarak gösterilir."
+        field: { label: Fiyat, name: fiyat, widget: number, value_type: int }
+      - label: Para birimi
+        name: paraBirimi
+        widget: select
+        default: USD
+        options:
+          - { label: "Dolar ($)", value: USD }
+          - { label: "Euro (€)", value: EUR }
+          - { label: "Türk lirası (₺)", value: TRY }
+      - { label: Konaklama, name: konaklama, widget: string, required: false, hint: "Örn. 4 yıldızlı oteller, yarım pansiyon" }
+      - label: Öne çıkanlar
+        name: onecikanlar
+        widget: list
+        required: false
+        field: { label: Madde, name: madde, widget: string }
+      - label: Güzergâh
+        name: guzergah
+        widget: list
+        required: false
+        field: { label: Durak, name: durak, widget: string }
+      - label: Gezilecek yerler
+        name: tanitim
+        widget: list
+        required: false
+        summary: "{{fields.baslik}}"
+        fields:
+          - { label: Başlık, name: baslik, widget: string }
+          - { label: Metin, name: metin, widget: text }
+      - label: Gün gün program
+        name: program
+        widget: list
+        required: false
+        summary: "{{fields.gun}} · {{fields.baslik}}"
+        fields:
+          - { label: Gün, name: gun, widget: string }
+          - { label: Başlık, name: baslik, widget: string }
+          - { label: Açıklama, name: aciklama, widget: text }
+      - label: Fiyata dahil olanlar
+        name: dahil
+        widget: list
+        required: false
+        field: { label: Madde, name: madde, widget: string }
+      - label: Fiyata dahil olmayanlar
+        name: haric
+        widget: list
+        required: false
+        field: { label: Madde, name: madde, widget: string }
+      - label: Notlar
+        name: notlar
+        widget: list
+        required: false
+        field: { label: Not, name: not, widget: string }
+      - label: Fotoğraflar
+        name: fotolar
+        widget: list
+        required: false
+        hint: "İlk fotoğraf kartlarda ve WhatsApp paylaşımında kullanılır."
+        summary: "{{fields.aciklama}}"
+        fields:
+          - { label: Fotoğraf, name: dosya, widget: image }
+          - { label: Kısa açıklama, name: aciklama, widget: string, hint: "Görme engelliler ve Google için. Örn. Mostar Köprüsü" }
+      - { label: "'Örnek program' etiketi göster", name: ornek, widget: boolean, default: false }
+
+  # ---------------------------------------------------------------- AYARLAR
+  - name: ayarlar
+    label: Ayarlar
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Şirket ve iletişim bilgileri
+        file: src/data/site.json
+        fields:
+          - { label: Marka, name: marka, widget: string }
+          - { label: Ticari unvan, name: unvan, widget: string }
+          - { label: Vergi dairesi, name: vergiDairesi, widget: string }
+          - { label: Vergi no, name: vergiNo, widget: string }
+          - { label: MERSİS no, name: mersisNo, widget: string, required: false }
+          - { label: Kuruluş yılı, name: kurulusYili, widget: number, value_type: int }
+          - { label: TÜRSAB belge no, name: tursabBelgeNo, widget: string, required: false }
+          - { label: TÜRSAB grubu, name: tursabGrup, widget: string, required: false, hint: "Örn. A" }
+          - { label: "Telefon (arama için, +90 ile)", name: telefon, widget: string, hint: "Örn. +905054979506" }
+          - { label: Telefon (sitede görünen), name: telefonGorunen, widget: string, hint: "Örn. +90 505 497 95 06" }
+          - { label: "WhatsApp numarası (yalnızca rakam)", name: whatsapp, widget: string, hint: "Örn. 905054979506" }
+          - { label: E-posta, name: eposta, widget: string, required: false }
+          - { label: KVKK başvuru e-postası, name: kvkkEposta, widget: string, required: false, hint: "Boşsa yukarıdaki e-posta kullanılır." }
+          - { label: Adres, name: adres, widget: string, required: false }
+          - { label: Google Haritalar bağlantısı, name: haritaLinki, widget: string, required: false }
+          - { label: Yol tarifi bağlantısı, name: yolTarifiLinki, widget: string, required: false }
+          - { label: Instagram kullanıcı adı, name: instagram, widget: string, required: false, hint: "@ olmadan" }
+          - { label: Alan adı, name: alanAdi, widget: string }
+          - label: Anlaşmalı acentalar
+            name: anlasmaliAcentalar
+            widget: list
+            required: false
+            fields:
+              - { label: Ad, name: ad, widget: string }
+              - { label: Logo, name: logo, widget: image }
+              - { label: Web sitesi, name: url, widget: string, required: false }
+          - { label: Form anahtarı (Web3Forms), name: formAnahtari, widget: string, required: false, hint: "Bilgi formunun e-postanıza gelmesi için web3forms.com'dan alınan anahtar." }
+          - { label: Ziyaretçi ölçümü kimliği (Umami), name: umamiId, widget: string, required: false, hint: "cloud.umami.is'te sitenin 'Website ID' değeri." }
+
+      - name: oteller
+        label: Oteller
+        file: src/data/oteller.json
+        fields:
+          - label: Oteller
+            name: oteller
+            widget: list
+            summary: "{{fields.sehir}} · {{fields.tanim}}"
+            fields:
+              - { label: Kısa kod, name: id, widget: string, hint: "Değiştirmeyin; umre turları otelleri bu kodla bağlar. Yeni otelde örn. mekke-yakin" }
+              - { label: Şehir, name: sehir, widget: select, options: [Mekke, Medine] }
+              - { label: Tanım, name: tanim, widget: string, hint: "Sitede otel adı yerine görünür. Örn. Servisli otel" }
+              - { label: Yıldız, name: yildiz, widget: number, value_type: int, min: 0, max: 5, default: 0, hint: "0 ise gösterilmez." }
+              - { label: "Harem'e mesafe (metre)", name: mesafeM, widget: number, value_type: int, default: 0, hint: "Bilinmiyorsa 0 yazın; mesafe çizgisi gösterilmez, yalnızca aşağıdaki açıklama yazar." }
+              - { label: Mesafe açıklaması, name: mesafeAciklama, widget: string, hint: "Örn. Mescid-i Nebevi'ye yürüme" }
+              - { label: Açıklama, name: aciklama, widget: text }
+              - label: Özellikler
+                name: ozellikler
+                widget: list
+                required: false
+                field: { label: Özellik, name: ozellik, widget: string }
+              - { label: "'Örnek' etiketi göster", name: ornek, widget: boolean, default: false }
+
+      - name: varsayilan
+        label: Varsayılan dahil/hariç listeleri
+        file: src/data/varsayilan.json
+        fields:
+          - label: Fiyata dahil (varsayılan)
+            name: dahil
+            widget: list
+            field: { label: Madde, name: madde, widget: string }
+          - label: Fiyata dahil değil (varsayılan)
+            name: haric
+            widget: list
+            field: { label: Madde, name: madde, widget: string }
+
+      - name: sss
+        label: Sık sorulan sorular (ana sayfa)
+        file: src/data/sss.json
+        fields:
+          - label: Sorular
+            name: sorular
+            widget: list
+            summary: "{{fields.soru}}"
+            fields:
+              - { label: Soru, name: soru, widget: string }
+              - { label: Cevap, name: cevap, widget: text }

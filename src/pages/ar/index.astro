@@ -1,0 +1,19 @@
+---
+import Temel from "../../layouts/Temel.astro";
+import Ikon from "../../components/Ikon.astro";
+import { waLink } from "../../lib/veri";
+const mesaj = "مرحبًا، أود الاستفسار عن برامج العمرة.";
+---
+<Temel baslik="Turva Travel | رحلات العمرة والحج والرحلات الدولية" tamBaslik aciklama="رحلات العمرة والحج والرحلات الدولية. النسخة العربية من موقعنا قريبًا." lang="ar" dir="rtl" waMesaj={mesaj} indekslenmesin>
+  <section class="bolum">
+    <div class="kap bos-sayfa">
+      <span class="ust-baslik">العربية</span>
+      <h1 style="font-size: clamp(32px, 4.6vw, 48px); letter-spacing: 0">النسخة العربية من موقعنا قريبًا</h1>
+      <p style="font-size: 19px; color: var(--tas); max-width: 36rem">تنظّم توروا ترافيل رحلات العمرة والحج والرحلات الدولية. للاستفسار عن المواعيد والفنادق والأسعار، تواصلوا معنا عبر واتساب.</p>
+      <div class="btn-satir">
+        <a class="btn btn-ana" href={waLink(mesaj)} data-wa={mesaj}><Ikon ad="wa" />تواصلوا معنا عبر واتساب</a>
+        <a class="btn btn-cizgi" href="/" lang="tr" dir="ltr">Türkçe siteye dönün</a>
+      </div>
+    </div>
+  </section>
+</Temel>

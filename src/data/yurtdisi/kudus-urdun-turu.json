@@ -1,0 +1,89 @@
+{
+  "sira": 4,
+  "ornek": false,
+  "baslik": "Kudüs – Ürdün Turu",
+  "kisaAciklama": "Mescid-i Aksa, Kubbetü's-Sahra, El Halil ve Amman'da sahabe makamları.",
+  "aciklama": "Amman'da 1, Kudüs'te 3 gece konakladığımız programda Mescid-i Aksa'da namaz kılıyor, Kubbetü's-Sahra, El Halil ve Beytüllahim'i ziyaret ediyoruz. Dönüşte Ürdün'de Ebu Ubeyde bin Cerrah, Muaz bin Cebel ve Dırar bin Ezver'in makamlarını görüyoruz.",
+  "sure": "5 gün, 4 gece",
+  "sehirler": [
+    "Amman",
+    "Kudüs",
+    "El Halil",
+    "Beytüllahim"
+  ],
+  "tarihler": [
+    {
+      "etiket": "",
+      "gidis": "2027-01-02",
+      "donus": "2027-01-06"
+    }
+  ],
+  "fiyatlar": [
+    1290
+  ],
+  "paraBirimi": "USD",
+  "konaklama": "Amman 1 gece, Kudüs 3 gece · 2 ve 3 kişilik odalar",
+  "onecikanlar": [],
+  "guzergah": [
+    "Amman'a varış (2 Ocak 2027)",
+    "Amman → Kudüs, otobüsle (3 Ocak 2027)",
+    "Kudüs → Amman, dönüş (6 Ocak 2027)"
+  ],
+  "tanitim": [],
+  "program": [
+    {
+      "gun": "1. Gün",
+      "baslik": "Amman",
+      "aciklama": "Havalimanında buluşma, check-in işlemleri ve Amman'a uçuş. Varış sonrası kısa şehir turu: Kral Hüseyin Camii, Ashab-ı Kehf Mağarası, Şuayb (A.S.) Makamı. Akşam yemeği ve istirahat. Konaklama: Amman."
+    },
+    {
+      "gun": "2. Gün",
+      "baslik": "Amman → Kudüs",
+      "aciklama": "Sabah namazı ve otelde alınan kahvaltı sonrası sınır kapısına hareket. Pasaport işlemlerinin ardından Kudüs'e geçiş. Cebel-i Zeytun, Selman-ı Farisi, Rabia el-Adeviyye, Kudüs panoraması. Akşam yemeği ve istirahat. Konaklama: Kudüs."
+    },
+    {
+      "gun": "3. Gün",
+      "baslik": "Kudüs",
+      "aciklama": "Sabah namazı Mescid-i Aksa'da, otelde alınan kahvaltı sonrasında hareket. Mescid-i Aksa, Kubbetü's-Sahra, Cuma namazı Mescid-i Aksa'da, Mervan Mescidi, Burak Mescidi, Hz. Davud Türbesi, Hz. Ömer Camii, Kıyamet Kilisesi. Akşam yemeği ve istirahat. Konaklama: Kudüs."
+    },
+    {
+      "gun": "4. Gün",
+      "baslik": "Kudüs",
+      "aciklama": "Sabah namazı Mescid-i Aksa'da, otelde alınan kahvaltıdan sonra El Halil (Hz. İbrahim, Hz. İshak, Hz. Yakup, Hz. Yusuf), Beytüllahim (Hz. İsa'nın doğduğu yer), Hz. Musa Makamı, Lut Gölü (Ölü Deniz) ve Eriha panoraması. Akşam yemeği ve istirahat. Konaklama: Kudüs."
+    },
+    {
+      "gun": "5. Gün",
+      "baslik": "Kudüs → Amman",
+      "aciklama": "Sabah kahvaltısından sonra Kudüs'ten ayrılış. Ürdün sınır geçişi sonrası Amman ve çevresi gezisi: Ebu Ubeyde Bin Cerrah, Muaz Bin Cebel, Dırar Bin Ezver. Dönüş için havalimanına hareket. Bir sonraki yolculukta buluşmak dileğiyle…"
+    }
+  ],
+  "dahil": [
+    "Gidiş – dönüş uçak biletleri",
+    "3* ve 4* ekonomik, yürüme mesafesinde 3 gece Kudüs otelleri, 1 gece Amman otelinde kahvaltı ve akşam yemekli (HB) konaklama",
+    "Program transferleri",
+    "Kudüs-Amman ziyaretleri (programda belirtilen tüm geziler)",
+    "İsrail vize masrafı",
+    "Seyahat sigortası (sağlık kapsamaz)",
+    "Sırt çantası",
+    "Rehberlik hizmetleri"
+  ],
+  "haric": [
+    "1.250 TL yurt dışı çıkış harcı",
+    "Öğle yemekleri ve yemeklerde alınan kapalı içecekler",
+    "Program dışı talep edilecek turlar",
+    "Otel ekstraları (oda servisleri, telefon vb.)",
+    "Bahşiş",
+    "Programda dâhil olduğu açıkça belirtilmemiş her türlü hizmet"
+  ],
+  "notlar": [],
+  "fotolar": [
+    {
+      "dosya": "kudus-kubbetus-sahra",
+      "aciklama": "Kubbetü's-Sahra"
+    },
+    {
+      "dosya": "kudus-mescid-i-aksa",
+      "aciklama": "Mescid-i Aksa"
+    }
+  ]
+}

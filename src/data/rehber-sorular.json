@@ -1,0 +1,225 @@
+{
+  "_aciklama": "Hac ve Umre Rehberi sayfasındaki sorular. Her cevap; paragraflardan (metin) ya da {\"liste\": [...]} maddelerinden oluşur. Kaynak: Hac ve Umre Soruları.docx (seçilmiş sorular).",
+  "gruplar": [
+    {
+      "baslik": "Temel bilgiler",
+      "sorular": [
+        {
+          "soru": "Hac nedir?",
+          "cevap": [
+            "Hac, İslam'ın beş şartından biridir ve belirli bir zamanda Kâbe'yi ziyaret etmek ve belirli ibadetleri yerine getirmektir. Hac, İslam'ın en önemli ibadetlerinden biridir ve her Müslümanın hayatında en az bir kez yapması gereken bir farzdır. Hac, Allah'ın emri olarak kabul edilir ve Müslümanların birbirleriyle olan bağlarını güçlendirir."
+          ]
+        },
+        {
+          "soru": "Hac ve umre arasındaki farklar nelerdir?",
+          "cevap": [
+            "Hac ve umre arasındaki en temel fark, hacın farz bir ibadet olması, umrenin ise sünnet olmasıdır. Hac, İslam’ın beş şartından biridir ve her Müslümana ömründe bir kez farz kılınır. Umre ise, sadece tavsiye edilen ve sevap kazandıran bir ibadet olup, kişinin isteğiyle yapılan bir ibadettir. Hac, belirli bir zamanda (Zilhicce ayında) yapılırken, umre yılın her zamanında gerçekleştirilebilir. Hac ibadetinde çok daha fazla ritüel bulunurken, umre ibadeti daha kısa bir süreyi kapsar ve daha az ibadet gerektirir."
+          ]
+        },
+        {
+          "soru": "Hac kimlere farzdır?",
+          "cevap": [
+            "Hac, Müslüman, akıl sağlığı yerinde, ergenlik çağına ulaşmış, hür ve maddi imkânlara sahip olan kişilere farzdır. Hac ibadetini yerine getirmek için kişinin sağlıklı olması ve yolculuk yapabilecek durumda olması gerekmektedir. Ayrıca, hac ibadetini yerine getirecek kişinin borçlu olmaması ve ailesinin geçimini sağlayacak kadar maddi imkânlara sahip olması gerekmektedir."
+          ]
+        },
+        {
+          "soru": "Hac çeşitleri nelerdir?",
+          "cevap": [
+            "Hac üç şekilde eda edilebilir:",
+            {
+              "liste": [
+                "İfrad Haccı: Sadece hac niyetiyle ihrama girilir ve umre yapılmaz.",
+                "Temettu Haccı: Önce umre niyetiyle ihrama girilir, umre tamamlandıktan sonra ihramdan çıkılır. Ardından, hac günlerinde yeniden ihrama girilerek hac ibadeti yapılır.",
+                "Kıran Haccı: Hem hac hem de umre niyetiyle aynı anda ihrama girilir ve her iki ibadet birlikte, tek ihramla yerine getirilir."
+              ]
+            },
+            "Temettu ve Kıran haccı yapanların, Harem bölgesinde kurban kesmeleri (şükür kurbanı) gerekir."
+          ]
+        },
+        {
+          "soru": "Hac ibadetinin farzları nelerdir?",
+          "cevap": [
+            "Hac ibadetinin farzları: İhrama girmek, Arafat'ta vakfe yapmak ve Kâbe'yi tavaf etmektir. İhrama girmek, hac ibadetine başlamak için gerekli olan bir durumdur ve belirli kurallara uyularak yapılır. Arafat'ta vakfe yapmak, hac ibadetinin en önemli aşamalarından biridir ve belirli bir zaman diliminde yapılır. Kâbe'yi tavaf etmek, hac ibadetinin son aşamalarından biridir ve belirli kurallara uyularak yapılır."
+          ]
+        },
+        {
+          "soru": "Umre ibadetinin farzları nelerdir?",
+          "cevap": [
+            "Umre ibadetinin farzları: İhrama girmek ve Kâbe'yi tavaf etmektir. İhrama girmek, umre ibadetine başlamak için gerekli olan bir durumdur ve belirli kurallara uyularak yapılır. Kâbe'yi tavaf etmek, umre ibadetinin en önemli aşamalarından biridir ve belirli kurallara uyularak yapılır. Umre, hac kadar detaylı ve uzun süreli bir ibadet değildir, ancak yine de büyük bir manevi öneme sahiptir."
+          ]
+        },
+        {
+          "soru": "Hac farizasını yerine getirmeyen birinin umre yapması caiz midir?",
+          "cevap": [
+            "Evet, hac farizasını yerine getirmemiş bir kişi umre yapabilir. Hac, İslam’ın beş şartından biri olup, her Müslüman’a ömründe bir kez farz kılınmış bir ibadettir. Ancak, umre farz değil, sünnet olarak kabul edilir. Yani, hac yerine getirilmeden önce umre yapılması caizdir ve Müslümanlar istedikleri zaman umreye gidebilirler. Hac ve umre birbirinden bağımsız ibadetlerdir; biri diğerini engellemez."
+          ]
+        },
+        {
+          "soru": "Umreyi birden fazla kez yapmak mümkün mü?",
+          "cevap": [
+            "Evet, umreyi birden fazla kez yapmak mümkündür. Umre, farz bir ibadet olmadığından, kişinin maddi durumu ve sağlık durumu elverdiği sürece birden fazla kez yapılabilir. Ancak, her seferinde umreyi yaparken niyetin Allah rızası için olması ve ibadetin ruhuna uygun şekilde gerçekleştirilmesi gereklidir. Birçok kişi, her yıl Ramazan ayında veya diğer vakitlerde umreye gitmeyi tercih edebilir."
+          ]
+        },
+        {
+          "soru": "Umre için doğru zaman hangisidir?",
+          "cevap": [
+            "Umre yapmak için belirli bir zaman dilimi yoktur, ancak en çok tercih edilen dönemler Ramazan ayı, özellikle Kadir Gecesi ve hac mevsimi dışındaki zamanlardır. Ramazan ayında yapılan umre çok sevaplı kabul edilir, çünkü her türlü ibadet bu mübarek ayda daha fazla sevap kazandırır. Ancak, hac mevsimi dışında yapılan umre, daha az kalabalık olacağı için rahat bir şekilde yapılabilir. Hava koşulları da göz önünde bulundurularak, genellikle kış ayları tercih edilir."
+          ]
+        }
+      ]
+    },
+    {
+      "baslik": "İhram",
+      "sorular": [
+        {
+          "soru": "Mikat nedir?",
+          "cevap": [
+            "Mikat, hac veya umre yapacak kişilerin ihrama girmesi gereken sınır noktalarıdır. Mikat sınırlarını geçmeden önce ihrama girilmesi gerekir. Mikat noktaları, Mekke'ye giden yollar üzerinde belirlenmiştir ve her bölge için farklı mikat noktaları vardır. Örneğin, Medine yönünden gelenler için Zülhuleyfe, Yemen yönünden gelenler için Yelemlem, Irak yönünden gelenler için Zat-ı Irk mikat noktalarıdır. Mikat sınırını geçmeden ihrama girmeyen kişilerin, ceza olarak kurban kesmeleri gerekebilir."
+          ]
+        },
+        {
+          "soru": "İhrama nasıl girilir?",
+          "cevap": [
+            "İhrama girmek için öncelikle niyet edilir ve telbiye getirilir. Niyet, hac veya umre yapmaya karar verildiğini belirtir. Telbiye ise \"Lebbeyk Allahümme lebbeyk\" (Buyur Allah'ım, buyur! Emrine hazırım) şeklinde söylenir. İhrama girmeden önce gusül abdesti alınır veya normal abdest alınır. Erkekler, ihram kıyafetini giyerken belirli kurallara uymalıdır. Kadınlar ise normal tesettür kıyafetleriyle ihrama girerler. İhrama girdikten sonra kişi, hac veya umre ibadetine başlamış olur."
+          ]
+        },
+        {
+          "soru": "Telbiye nedir ve nasıl söylenir?",
+          "cevap": [
+            "Telbiye, hac ve umre sırasında söylenen bir duadır ve \"Lebbeyk Allahümme lebbeyk, lebbeyke la şerike leke lebbeyk, innel hamde ven nimete leke vel mülk, la şerike lek\" şeklindedir. Anlamı: \"Buyur Allah'ım, buyur! Emrine hazırım. Senin ortağın yoktur. Şüphesiz hamd, nimet ve mülk sana aittir. Senin ortağın yoktur.\" Telbiye, ihrama girdikten sonra sık sık tekrarlanır ve kişinin Allah'a olan bağlılığını ifade eder."
+          ]
+        },
+        {
+          "soru": "Hac ve umrede ihramlıyken neler yapılabilir?",
+          "cevap": [
+            "İhramlıyken yapılabilecek bazı şeyler şunlardır:",
+            {
+              "liste": [
+                "Normal abdest alınabilir veya gusül abdesti alınabilir.",
+                "İlaç kullanılabilir (kokulu olmamak şartıyla).",
+                "Yemek yemek ve su içmek serbesttir.",
+                "İbadet etmek, dua etmek ve Kur'an okumak serbesttir.",
+                "Gölgelik veya şemsiye kullanmak serbesttir.",
+                "Eldiven giymek (kadınlar için) serbesttir."
+              ]
+            },
+            "İhramlıyken bu tür eylemler yapılabilir, ancak ihram yasaklarına uyulması şarttır."
+          ]
+        },
+        {
+          "soru": "Hac ve umrede kadınların ihram kıyafeti nasıl olmalıdır?",
+          "cevap": [
+            "Kadınların ihram kıyafeti, normal tesettür kıyafetlerine benzer şekilde olmalıdır. Kadınlar, ihram sırasında vücut hatlarını belli etmeyen, dikişli ve geniş kıyafetler giyerler. Başlarını örtmeleri gerekir, ancak yüzlerini açık bırakırlar. İhram kıyafeti, kadınlar için renk ve model açısından esneklik sağlar, ancak gösterişli ve dikkat çekici olmamalıdır. Kadınlar, ihram sırasında parfüm kullanmamalı ve tırnaklarını boyamamalıdır."
+          ]
+        },
+        {
+          "soru": "Hac ve umrede ihramdan nasıl çıkılır?",
+          "cevap": [
+            "İhramdan çıkmak için erkekler saçlarını tıraş eder veya kısaltır, kadınlar ise saçlarının uçlarından bir miktar keser. Bu işlem, ihram yasaklarının sona erdiğini gösterir. Hac ibadetinde ihramdan çıkmak, kurban kesme ve şeytan taşlama gibi ritüellerin tamamlanmasından sonra gerçekleşir. Umrede ise tavaf ve sa'y tamamlandıktan sonra ihramdan çıkılır. İhramdan çıktıktan sonra normal kıyafetler giyilebilir ve ihram yasakları kalkar."
+          ]
+        }
+      ]
+    },
+    {
+      "baslik": "Hac ve umrenin adımları",
+      "sorular": [
+        {
+          "soru": "Tavaf nedir ve nasıl yapılır?",
+          "cevap": [
+            "Tavaf, Kâbe'nin etrafında belirli bir şekilde dönmek anlamına gelir. Tavaf, hac ve umre ibadetlerinin önemli bir parçasıdır. Tavaf yaparken, Kâbe'nin sol tarafında kalacak şekilde Hacerü'l-Esved köşesinden başlanır ve yedi kez Kâbe'nin etrafında dönülür. Her bir dönüşe \"şavt\" denir. Tavaf sırasında erkekler, ilk üç şavtta \"remel\" yaparlar, yani kısa adımlarla hızlı yürürler. Tavafın sonunda iki rekat namaz kılınır ve ardından Safa ile Merve arasında sa'y yapılır."
+          ]
+        },
+        {
+          "soru": "Hacda vakfe yapmak zorunlu mudur?",
+          "cevap": [
+            "Evet, vakfe yapmak hac ibadetinin temel unsurlarından biridir ve zorunludur. Vakfe, Arafat’ta yapılan dua ve ibadetlerin bir parçasıdır. Hacda Arafat’ta vakfe yapmayan bir kişi, hac ibadetini yerine getirmiş sayılmaz. Arafat’ta vakfe yapmak, hacıların Allah’a tövbe etmeleri, dua etmeleri ve Allah’tan af dilemeleri için önemli bir fırsattır. Vakfe, hac ibadetinin en kutsal anıdır."
+          ]
+        },
+        {
+          "soru": "Müzdelife'de ne yapılır?",
+          "cevap": [
+            "Müzdelife, Arafat'tan sonra gidilen bir bölgedir ve hac ibadetinin bir parçasıdır. Müzdelife'de, Arefe günü güneş battıktan sonra akşam ve yatsı namazları birleştirilerek kılınır. Müzdelife'de gecelemek ve şeytan taşlamak için taş toplamak da bu bölgede yapılır. Müzdelife, hacıların dinlenip dua ettikleri ve manevi bir hazırlık yaptıkları bir yerdir."
+          ]
+        },
+        {
+          "soru": "Hacda şeytan taşlama nasıl yapılır?",
+          "cevap": [
+            "Şeytan taşlama, Mina’da bulunan üç cemreye (Küçük, Orta ve Büyük Cemre) taş atma ibadetidir. Bayramın birinci günü sadece Büyük Cemre’ye yedi taş atılır. Bayramın ikinci ve üçüncü günlerinde ise üç cemreye sırayla yedişer taş atılır. Dördüncü gün de taşlama yapılabilir ama vacip değildir. Taşlar, \"Bismillah, Allahu Ekber\" diyerek atılır."
+          ]
+        },
+        {
+          "soru": "Hacda kurban kesmek kimlere vaciptir?",
+          "cevap": [
+            "Temettu ve kıran haccı yapanların, şükür kurbanı kesmeleri vaciptir. İfrad haccı yapanların ise kurban kesmesi gerekmez. Kurban, Harem bölgesinde kesilmeli ve mümkünse fakirlere dağıtılmalıdır."
+          ]
+        },
+        {
+          "soru": "Hacda yapılan \"Veda Tavafı\" nedir?",
+          "cevap": [
+            "Veda Tavafı, hac ibadeti tamamlandıktan sonra Kâbe’nin etrafında yapılan son tavaftır. Hacı adayları, hac ibadetlerini bitirirken son kez Kâbe’yi tavaf ederler. Bu tavaf, bir vedâ tavafıdır ve hac ibadetinin bitişini simgeler. Veda Tavafı, hacının sonuna doğru yapılan bu ibadet, hacının kabul olduğunu ve Allah’a veda etmeyi simgeler."
+          ]
+        },
+        {
+          "soru": "Hacıların zemzem suyu içmesinin önemi nedir?",
+          "cevap": [
+            "Zemzem suyu, Mekke'de bulunan kutsal bir su kaynağıdır ve hacılar tarafından içilir. Zemzem suyu, Hz. Hacer ve oğlu İsmail'in mucizevi bir şekilde bulduğu su olarak kabul edilir. Zemzem suyu, Müslümanlar için büyük bir manevi öneme sahiptir ve içen kişiye şifa verdiğine inanılır. Hacılar, zemzem suyunu içerek hem manevi bir arınma yaşar hem de bu suyun bereketinden faydalanır."
+          ]
+        }
+      ]
+    },
+    {
+      "baslik": "Kadınlara özel",
+      "sorular": [
+        {
+          "soru": "Hac ve umrede kadınların özel durumları nasıl yönetilir?",
+          "cevap": [
+            "Hac ve umre sırasında kadınların adet görmesi veya lohusa olması durumunda bazı ibadetlerde değişiklikler olabilir. Örneğin, adetli veya lohusa olan kadınlar tavaf yapamazlar, ancak diğer ibadetleri yerine getirebilirler. Adet bitiminden sonra gusül abdesti alarak tavafı tamamlayabilirler. Ayrıca, kadınların ihram sırasında rahat ve hijyenik bir şekilde hareket etmeleri için önlemler almaları önerilir."
+          ]
+        }
+      ]
+    },
+    {
+      "baslik": "Hazırlık ve yolculuk",
+      "sorular": [
+        {
+          "soru": "Umre yapmak için yaş sınırı var mı?",
+          "cevap": [
+            "Umre yapmak için belirli bir yaş sınırı yoktur. Çocuklar da, ebeveynlerinin gözetiminde umreye katılabilir. Ancak, umre yapacak kişinin sağlık durumu ve fiziksel yeterliliği önemlidir. Çocuklar için genellikle ebeveynlerinin yanında olması gerektiği belirtilir, çünkü umre oldukça yoğun bir ibadet olup, sağlıklı bir şekilde yerine getirilmesi gerekir. Bunun dışında, yaşlılar için de sağlık raporu alarak umreye gitmek tavsiye edilir."
+          ]
+        },
+        {
+          "soru": "Umre için vize almak zor mudur?",
+          "cevap": [
+            "Umre için vize almak genellikle kolaydır, ancak başvuru süreci bazı adımları içerir. Türk vatandaşları, Suudi Arabistan’a umre için gitmek üzere başvuru yaparken, genellikle tur şirketi aracılığıyla vize işlemleri yapılır. Umre vizesi, hac vizesine göre daha kolay alınabilir. Bununla birlikte, vize başvurusu yapılmadan önce pasaport geçerlilik süresinin kontrol edilmesi, sağlık sigortası gibi gerekli belgelerin tamamlanması önemlidir."
+          ]
+        },
+        {
+          "soru": "Hac ve umre turlarında rehberlik hizmeti almak zorunlu mudur?",
+          "cevap": [
+            "Hac ve umre turlarında rehberlik hizmeti almak zorunlu değildir, ancak oldukça faydalıdır. Rehberler, hac ve umre ibadetlerinin nasıl yapılacağı konusunda katılımcılara bilgi verir ve çeşitli ibadetlerin yerine getirilmesinde rehberlik eder. Özellikle ilk kez hac veya umreye gidenler için rehberlik hizmeti almak, doğru bilgi edinmek ve ibadetlerin eksiksiz bir şekilde yerine getirilmesi açısından çok önemlidir. Ayrıca, rehberler, zorluklarla karşılaşıldığında, yardımcı olabilir ve yolculuk sırasında moral desteği sağlar."
+          ]
+        },
+        {
+          "soru": "Hac yolculuğunda en çok karşılaşılan sağlık problemleri nelerdir?",
+          "cevap": [
+            {
+              "liste": [
+                "Aşırı sıcak nedeniyle güneş çarpması",
+                "Yorgunluk ve susuzluk",
+                "Enfeksiyonlar ve solunum yolu hastalıkları",
+                "Ayaklarda su toplaması ve yaralar"
+              ]
+            },
+            "Bol su içmek, hijyen kurallarına dikkat etmek ve fiziksel olarak kendini çok zorlamamak önemlidir."
+          ]
+        },
+        {
+          "soru": "Hacda yolda kaybolmak durumunda ne yapılmalıdır?",
+          "cevap": [
+            "Hac sırasında kaybolma durumu, özellikle kalabalık ortamlarda meydana gelebilir. Böyle bir durumda yapılması gereken ilk şey, panik yapmamaktır. Kişi, bir otobüs ya da grup liderinin bulunduğu alanları bulmaya çalışmalıdır. Eğer bu mümkün değilse, en yakın güvenlik görevlisi veya hac rehberine başvurulmalıdır. Ayrıca, kaybolmadan önce grup lideri ile iletişim bilgilerinin paylaşılması, kaybolma durumunda kolayca iletişim kurulmasını sağlar. Suudi Arabistan’daki hac merkezlerinde kaybolan kişilere yardımcı olmak için çeşitli bilgilendirme noktaları bulunmaktadır."
+          ]
+        }
+      ]
+    }
+  ]
+}

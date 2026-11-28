@@ -1,0 +1,33 @@
+{
+  "oteller": [
+    {
+      "id": "mekke-servisli",
+      "sehir": "Mekke",
+      "tanim": "Servisli otel",
+      "yildiz": 0,
+      "mesafeM": 400,
+      "mesafeAciklama": "servis durağından Kâbe'ye",
+      "aciklama": "Otelden Ecyad durağına düzenli servis var. Servisler Makarem Ajyad otelinin önündeki durağa yanaşır, duraktan Kâbe'ye kısa bir yürüyüş.",
+      "ozellikler": [
+        "Düzenli servis",
+        "Ecyad durağı",
+        "Yemekli konaklama"
+      ],
+      "ornek": false
+    },
+    {
+      "id": "medine-standart",
+      "sehir": "Medine",
+      "tanim": "Merkeziye bölgesinde, yürüme mesafesinde otel",
+      "yildiz": 0,
+      "mesafeM": 0,
+      "mesafeAciklama": "Mescid-i Nebevi'ye yürüme mesafesi",
+      "aciklama": "Mescid-i Nebevi'nin çevresindeki Merkeziye bölgesinde, Harem'e yürüyerek ulaşılan otel.",
+      "ozellikler": [
+        "Yürüme mesafesi",
+        "Yemekli konaklama"
+      ],
+      "ornek": false
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "marka": "Turva Travel",
+  "unvan": "TURVA TRAVEL TURİZM VE ORGANİZASYON LİMİTED ŞİRKETİ",
+  "vergiDairesi": "Kızılbey",
+  "vergiNo": "8721535991",
+  "mersisNo": "0872153599100001",
+  "kurulusYili": 2024,
+  "tursabBelgeNo": "",
+  "tursabGrup": "",
+  "telefon": "+905054979506",
+  "telefonGorunen": "+90 505 497 95 06",
+  "whatsapp": "905054979506",
+  "eposta": "",
+  "kvkkEposta": "",
+  "adres": "Hacıbayram Mah. Hükümet Cad. No:5/52 Altın Nur İş Merkezi, Altındağ-ULUS / ANKARA",
+  "haritaLinki": "https://www.google.com/maps/search/?api=1&query=Alt%C4%B1n%20Nur%20%C4%B0%C5%9F%20Merkezi%2C%20Hac%C4%B1bayram%20Mah.%20H%C3%BCk%C3%BCmet%20Cad.%20No%3A5%2C%20Alt%C4%B1nda%C4%9F%2C%20Ankara",
+  "yolTarifiLinki": "https://www.google.com/maps/dir/?api=1&destination=Alt%C4%B1n%20Nur%20%C4%B0%C5%9F%20Merkezi%2C%20Hac%C4%B1bayram%20Mah.%20H%C3%BCk%C3%BCmet%20Cad.%20No%3A5%2C%20Alt%C4%B1nda%C4%9F%2C%20Ankara",
+  "formAnahtari": "",
+  "instagram": "turvatravel",
+  "alanAdi": "turvatravel.com",
+  "anlasmaliAcentalar": [
+    {
+      "ad": "Meva",
+      "logo": "/logo/meva-logo.png",
+      "url": ""
+    }
+  ],
+  "umamiId": "3c679e82-5f82-4fa1-aa87-0e93c8e39358"
+}

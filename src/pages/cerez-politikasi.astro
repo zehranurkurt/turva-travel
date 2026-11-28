@@ -1,0 +1,35 @@
+---
+import Temel from "../layouts/Temel.astro";
+import SayfaBasligi from "../components/SayfaBasligi.astro";
+import { site } from "../lib/veri";
+const yol = [{ ad: "Ana Sayfa", url: "/" }, { ad: "Çerez Politikası" }];
+---
+<Temel baslik="Çerez Politikası" aciklama={`${site.marka} web sitesinde kullanılan çerezler ve benzeri teknolojiler hakkında bilgi.`} yol={yol}>
+  <SayfaBasligi yol={yol} baslik="Çerez politikası" />
+  <section class="bolum">
+    <div class="kap">
+      <article class="metin" style="margin-inline: auto">
+        <p class="not-kutu"><strong>Taslak metin.</strong> İleride çerez kullanan ölçüm ya da reklam araçları (ör. Google Analytics, Meta Pixel) eklenirse bu metin güncellenmeli ve sitede çerez onay penceresi gösterilmelidir.</p>
+        <h2>Çerez nedir?</h2>
+        <p>Çerezler, ziyaret ettiğiniz web sitesinin tarayıcınıza kaydettiği küçük metin dosyalarıdır. Benzer şekilde tarayıcınızın yerel depolama alanı da bazı tercihlerinizi saklamak için kullanılabilir.</p>
+        <h2>Sitemizde neler kullanılıyor?</h2>
+        <p>Sitemiz reklam ya da ziyaretçi takibi amaçlı çerez kullanmamaktadır. Yalnızca aşağıdaki zorunlu ve işlevsel kayıt kullanılır:</p>
+        <div class="tablo-kap">
+          <table class="tablo">
+            <thead><tr><th scope="col">Ad</th><th scope="col">Tür</th><th scope="col">Amaç</th><th scope="col">Süre</th></tr></thead>
+            <tbody>
+              <tr><td>turva-hazirlik</td><td>Yerel depolama</td><td>Hac ve Umre Rehberi'ndeki hazırlık listesinde işaretlediğiniz maddeleri hatırlamak</td><td>Siz silene kadar</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>Ziyaret istatistikleri</h2>
+        <p>Sitemizin nasıl kullanıldığını anlamak için çerez kullanmayan Umami ölçüm aracını kullanıyoruz. Umami tarayıcınıza hiçbir kayıt bırakmaz, sizi siteler arasında takip etmez ve kimliğinizi belirleyen bir bilgi saklamaz. Yalnızca sayfa görüntülenmeleri, WhatsApp ve telefon düğmelerine tıklanma sayısı, ülke, cihaz ve tarayıcı türü gibi bilgiler toplu olarak sayılır.</p>
+        <h2>Üçüncü taraf hizmetler</h2>
+        <p>Bilgi formunu gönderdiğinizde yazdıklarınız Web3Forms hizmeti aracılığıyla e-posta adresimize iletilir. Sitemizdeki yazı tipleri Google Fonts üzerinden yüklenir. Bu sırada IP adresiniz Google sunucularına iletilir. WhatsApp bağlantısına tıkladığınızda WhatsApp uygulaması ya da web sitesi açılır ve WhatsApp'ın kendi gizlilik politikası geçerli olur.</p>
+        <h2>Çerezleri nasıl yönetebilirsiniz?</h2>
+        <p>Tarayıcınızın ayarlarından çerezleri ve yerel depolama kayıtlarını silebilir ya da engelleyebilirsiniz. Bu durumda hazırlık listesindeki işaretleriniz kaybolur; sitenin diğer bölümleri çalışmaya devam eder.</p>
+        <p>Kişisel verilerinizin işlenmesine ilişkin ayrıntılar için <a href="/kvkk-aydinlatma-metni/">KVKK Aydınlatma Metni</a>'ni inceleyebilirsiniz.</p>
+      </article>
+    </div>
+  </section>
+</Temel>

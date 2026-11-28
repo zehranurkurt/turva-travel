@@ -1,0 +1,103 @@
+---
+import Temel from "../../layouts/Temel.astro";
+import SayfaBasligi from "../../components/SayfaBasligi.astro";
+import TalepFormu from "../../components/TalepFormu.astro";
+import SSS from "../../components/SSS.astro";
+import Ikon from "../../components/Ikon.astro";
+import Foto from "../../components/Foto.astro";
+import { waLink, telLink } from "../../lib/veri";
+
+const yol = [{ ad: "Ana Sayfa", url: "/" }, { ad: "Hac" }];
+const mesaj = "Merhaba, hac organizasyonu hakkında bilgi almak istiyorum.";
+const hacSss = [
+  { soru: "Hacca gitmek için önce ne yapmalıyım?", cevap: "Türkiye'de hac kayıtları Diyanet İşleri Başkanlığı üzerinden yapılır. Diyanet'in duyurduğu dönemde e-Devlet üzerinden ön kayıt yaptırmanız gerekir. Kura sonuçları açıklandıktan sonra seçenekleri sizinle birlikte değerlendiririz." },
+  { soru: "Diyanet organizasyonu ile özel hac arasındaki fark nedir?", cevap: "Her iki durumda da Diyanet'in kayıt ve kura sürecinden geçilir. Yetkili özel turizm şirketleri farklı konaklama ve hizmet seçenekleri sunar; fiyatlar da buna göre değişir." },
+  { soru: "Hac fiyatları ne zaman belli olur?", cevap: "Hac ücretleri her yıl hac döneminden önce açıklanır. Talep formunu doldurursanız fiyatlar açıklanır açıklanmaz sizi ararız." },
+  { soru: "Talebimi ilettikten sonra ne oluyor?", cevap: "Ekibimiz sizi arayıp durumunuzu dinler, size uygun seçenekleri anlatır. Kayıt ve belge sürecinde baştan sona muhatabınız Turva ekibi olur." },
+];
+---
+<Temel
+  baslik="Hac Organizasyonu ve Hac Kaydı"
+  aciklama="Hac kaydı, kura süreci, konaklama ve program seçenekleri hakkında bilgi alın. Talebinizi bırakın, hac sürecinizi sizin adınıza takip edelim."
+  yol={yol}
+  waMesaj={mesaj}
+  gorsel="arafat-hacilar"
+  gorselAciklama="Arafat'ta Cebel-i Rahme ve hacılar"
+>
+  <SayfaBasligi
+    yol={yol}
+    ustBaslik="Hac"
+    baslik="Hac yolculuğunuzu birlikte planlayalım"
+    aciklama="Hac organizasyonlarını güvendiğimiz anlaşmalı acentalarla düzenliyoruz. Kayıttan dönüşe kadar muhatabınız biz oluyoruz."
+  >
+    <div class="btn-satir">
+      <a class="btn btn-kum" href={waLink(mesaj)} data-wa={mesaj}><Ikon ad="wa" />WhatsApp'tan sorun</a>
+      <a class="btn btn-beyaz-cizgi" href="#hac-formu">Talep formunu doldurun</a>
+    </div>
+  </SayfaBasligi>
+
+  <section class="bolum">
+    <div class="kap iki-sutun">
+      <div class="metin" style="font-size: 19px">
+        <h2>Hac sürecinde neler yapıyoruz?</h2>
+        <p>Hac, hayatta bir kez yapılması farz olan ve uzun bir hazırlık isteyen bir ibadettir. Kayıt dönemlerini takip etmek, belgeleri hazırlamak ve doğru programı seçmek çoğu zaman yorucu olur.</p>
+        <p>Talebinizi aldıktan sonra sizi arıyor, durumunuza uygun seçenekleri anlatıyoruz. Kayıt, belge ve ödeme adımlarında yanınızda oluyor, hazırlık toplantılarıyla yolculuğa hazır olmanızı sağlıyoruz.</p>
+        <ul class="isaret-liste evet" style="font-family: var(--font-baslik); font-size: 18px; padding: 0">
+          <li><Ikon ad="tik" />Kayıt dönemleri ve kura sonuçları hakkında bilgilendirme</li>
+          <li><Ikon ad="tik" />Belge hazırlığında yardım</li>
+          <li><Ikon ad="tik" />Konaklama ve program seçeneklerinin karşılaştırılması</li>
+          <li><Ikon ad="tik" />Yolculuk öncesi hazırlık toplantısı</li>
+        </ul>
+      </div>
+      <Foto dosya="arafat-hacilar" aciklama="Arafat'ta Cebel-i Rahme ve hacılar" class="harita" />
+    </div>
+  </section>
+
+  <section class="bolum zemin-krem" aria-labelledby="h-surec">
+    <div class="kap">
+      <div class="bolum-bas">
+        <span class="ust-baslik">Nasıl işliyor</span>
+        <h2 id="h-surec">Dört adımda hac süreciniz</h2>
+      </div>
+      <ol class="surec">
+        <li><h3>Talebinizi iletin</h3><p>Formu doldurun ya da WhatsApp'tan yazın.</p></li>
+        <li><h3>Sizi arayalım</h3><p>Kura durumunuzu ve beklentilerinizi dinleyip seçenekleri anlatalım.</p></li>
+        <li><h3>Kayıt ve belgeler</h3><p>Kayıt, belge ve ödeme adımlarını birlikte tamamlayalım.</p></li>
+        <li><h3>Hazırlık ve yolculuk</h3><p>Hazırlık toplantısıyla yolculuğa hazır olun.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bolum" id="hac-formu" aria-labelledby="h-hac-form">
+    <div class="kap iki-sutun">
+      <div class="sss-sol">
+        <span class="ust-baslik">Hac talebi</span>
+        <h2 id="h-hac-form">Bilgilerinizi bırakın, sizi arayalım</h2>
+        <p>Formda yalnızca iletişim bilgileriniz ve kura durumunuz isteniyor. Kimlik bilgilerinizi bu formda paylaşmanıza gerek yok.</p>
+        <div class="btn-satir">
+          <a class="btn btn-ana" href={waLink(mesaj)} data-wa={mesaj}><Ikon ad="wa" />WhatsApp'tan yazın</a>
+          <a class="btn btn-cizgi" href={telLink()} data-tel><Ikon ad="tel" />Hemen arayın</a>
+        </div>
+      </div>
+      <TalepFormu
+        konu="Hac"
+        baslik="Hac talep formu"
+        aciklama="Formu doldurun, ekibimiz sizi arasın."
+        secimEtiketi="Hac başvuru durumunuz"
+        secenekler={["Kurada adım çıktı", "Kura sonucunu bekliyorum", "Henüz kayıt yaptırmadım", "Bilgi almak istiyorum"]}
+        secili="Bilgi almak istiyorum"
+        cizgili
+      />
+    </div>
+  </section>
+
+  <section class="bolum zemin-krem" aria-labelledby="h-hac-sss">
+    <div class="kap sss-grid">
+      <div class="sss-sol">
+        <span class="ust-baslik">Sık sorulanlar</span>
+        <h2 id="h-hac-sss">Hac hakkında sorular</h2>
+      </div>
+      <SSS liste={hacSss} />
+    </div>
+  </section>
+</Temel>

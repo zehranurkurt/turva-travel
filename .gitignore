@@ -1,0 +1,8 @@
+node_modules/
+dist/
+onizleme/
+.astro/
+.DS_Store
+onizleme-dosyalar.json
+onizleme-*/
+*-dosyalar.json

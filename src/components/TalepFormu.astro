@@ -1,0 +1,72 @@
+---
+import { turlar, yurtdisiTurlar, tarihGunAy, yil } from "../lib/veri";
+interface Props {
+  baslik?: string;
+  aciklama?: string;
+  konu: string;
+  secili?: string;
+  secimEtiketi?: string;
+  secenekler?: string[];
+  cizgili?: boolean;
+}
+// Alan adları (name) e-postada başlık olarak görünür; bu yüzden Türkçe ve okunaklı.
+const varsayilanSecenekler = [
+  ...turlar.map((t) => `Umre: ${t.baslik} · ${tarihGunAy(t.gidis)} ${yil(t.gidis)}`),
+  "Umre (tarih henüz belli değil)",
+  "Hac",
+  ...yurtdisiTurlar.map((t) => `Yurtdışı: ${t.baslik}`),
+  "Henüz karar vermedim",
+];
+const {
+  baslik = "Ön kayıt ve bilgi formu",
+  aciklama = "Formu doldurun, en kısa sürede sizi arayalım.",
+  konu,
+  secili,
+  secimEtiketi = "İlgilendiğiniz program",
+  secenekler = varsayilanSecenekler,
+  cizgili = false,
+} = Astro.props;
+---
+<form class:list={["form-kart", { cizgili }]} id="talep-formu" data-talep novalidate>
+  <h3>{baslik}</h3>
+  <p>{aciklama}</p>
+  <input type="hidden" name="Konu" value={konu} />
+  <input type="checkbox" name="botcheck" class="gizli-alan" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <div class="alan">
+    <label for="talep-ad">Adınız soyadınız</label>
+    <input id="talep-ad" name="Ad soyad" data-alan="ad" type="text" autocomplete="name" required />
+  </div>
+  <div class="alan">
+    <label for="talep-telefon">Telefon numaranız</label>
+    <input id="talep-telefon" name="Telefon" data-alan="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required />
+  </div>
+  <div class="alan-cift">
+    <div class="alan">
+      <label for="talep-secim">{secimEtiketi}</label>
+      <select id="talep-secim" name={secimEtiketi} data-alan="secim">
+        {secenekler.map((s) => <option selected={s === secili}>{s}</option>)}
+      </select>
+    </div>
+    <div class="alan">
+      <label for="talep-kisi">Kişi sayısı</label>
+      <select id="talep-kisi" name="Kişi sayısı">
+        <option>1 kişi</option>
+        <option selected>2 kişi</option>
+        <option>3 kişi</option>
+        <option>4 kişi</option>
+        <option>5 kişi ve üzeri</option>
+      </select>
+    </div>
+  </div>
+  <slot />
+  <div class="alan">
+    <label for="talep-mesaj">Mesajınız <span>(isteğe bağlı)</span></label>
+    <textarea id="talep-mesaj" name="Mesaj" rows="3"></textarea>
+  </div>
+  <label class="onay" for="talep-kvkk">
+    <input id="talep-kvkk" name="kvkk" data-alan="kvkk" type="checkbox" required />
+    <span><a href="/kvkk-aydinlatma-metni/">KVKK Aydınlatma Metni</a>'ni okudum, bu bilgilerle benimle iletişime geçilmesini kabul ediyorum.</span>
+  </label>
+  <button class="btn btn-ana" type="submit">Formu gönderin</button>
+  <p class="form-sonuc" role="status" hidden></p>
+</form>

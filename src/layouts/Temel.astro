@@ -1,0 +1,319 @@
+---
+import "../styles/genel.css";
+import { site, waLink, telLink, instagramUrl, ogAdi } from "../lib/veri";
+import Logo from "../components/Logo.astro";
+import IkonSeti from "../components/IkonSeti.astro";
+import Ikon from "../components/Ikon.astro";
+import Ekle from "../components/Ekle.astro";
+
+interface Props {
+  baslik: string;            // Sayfa başlığı (marka adı otomatik eklenir)
+  aciklama: string;          // Arama motoru açıklaması (150–160 karakter)
+  tamBaslik?: boolean;       // true ise başlığa marka eklenmez
+  yol?: { ad: string; url?: string }[];
+  jsonLd?: Record<string, unknown>[];
+  waMesaj?: string;
+  altFiyat?: { etiket: string; deger: string };
+  lang?: string;
+  dir?: "ltr" | "rtl";
+  indekslenmesin?: boolean;
+  gorsel?: string;           // Paylaşım görseli: Foto bileşenindeki "dosya" değeri
+  gorselAciklama?: string;
+}
+const {
+  baslik,
+  aciklama,
+  tamBaslik = false,
+  yol,
+  jsonLd = [],
+  waMesaj = "Merhaba, umre programlarınız hakkında bilgi almak istiyorum.",
+  altFiyat,
+  lang = "tr",
+  dir = "ltr",
+  indekslenmesin = false,
+  gorsel = "medine-mescid-i-nebevi",
+  gorselAciklama = "Medine, Mescid-i Nebevi",
+} = Astro.props;
+const ogGorsel = new URL(`/og/${ogAdi(gorsel)}.jpg`, Astro.site).href;
+const ogDil = { tr: "tr_TR", en: "en_US", ar: "ar_SA" }[lang] ?? "tr_TR";
+
+const sayfaBasligi = tamBaslik ? baslik : `${baslik} | ${site.marka}`;
+const kanonik = new URL(Astro.url.pathname, Astro.site).href;
+const yolLd = yol && yol.length > 1 ? [{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: yol.map((y, i) => ({
+    "@type": "ListItem", position: i + 1, name: y.ad,
+    ...(y.url ? { item: new URL(y.url, Astro.site).href } : {}),
+  })),
+}] : [];
+const tumLd = [...jsonLd, ...yolLd];
+
+const menu = [
+  { ad: "Umre Turları", url: "/umre-turlari/" },
+  { ad: "Hac", url: "/hac/" },
+  { ad: "Yurtdışı Turları", url: "/yurtdisi-turlari/" },
+  { ad: "Hac ve Umre Rehberi", url: "/hac-ve-umre-rehberi/" },
+  { ad: "Hakkımızda", url: "/hakkimizda/" },
+  { ad: "İletişim", url: "/iletisim/" },
+];
+const yolAdi = Astro.url.pathname;
+const aktif = (url: string) => yolAdi.startsWith(url);
+const ayar = { whatsapp: site.whatsapp, telefon: site.telefon, formAnahtari: site.formAnahtari, marka: site.marka };
+---
+<!doctype html>
+<html lang={lang} dir={dir}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{sayfaBasligi}</title>
+  <script is:inline>
+    // Yeni sayfaya geçildiğinde sayfa en üstten başlasın (#bağlantılar, geri tuşu ve yenileme hariç).
+    (function () {
+      var gezinti = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      if (location.hash || (gezinti && gezinti.type !== "navigate")) return;
+      var ust = function () { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); };
+      ust();
+      addEventListener("DOMContentLoaded", ust);
+    })();
+  </script>
+  <meta name="description" content={aciklama} />
+  <link rel="canonical" href={kanonik} />
+  {indekslenmesin && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#213B6B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content={ogDil} />
+  <meta property="og:site_name" content={site.marka} />
+  <meta property="og:title" content={sayfaBasligi} />
+  <meta property="og:description" content={aciklama} />
+  <meta property="og:url" content={kanonik} />
+  <meta property="og:image" content={ogGorsel} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={gorselAciklama} />
+  <meta name="twitter:card" content="summary_large_image" />
+  {site.umamiId && <script defer src="https://cloud.umami.is/script.js" data-website-id={site.umamiId} data-domains={`${site.alanAdi},www.${site.alanAdi}`}></script>}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Manrope:wght@500;600;700&display=swap" />
+  {tumLd.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(tumLd.length === 1 ? tumLd[0] : tumLd)} />}
+</head>
+<body>
+<IkonSeti />
+
+<header class="ust">
+  <div class="kap ust-ic">
+    <a class="logo" href="/" aria-label={`${site.marka} ana sayfa`}><Logo ters /></a>
+    <nav class="ana-menu" aria-label="Ana menü">
+      <ul>
+        {menu.map((m) => <li><a href={m.url} aria-current={aktif(m.url) ? "page" : undefined}>{m.ad}</a></li>)}
+      </ul>
+    </nav>
+    <div class="ust-sag">
+      <details class="dil-sec">
+        <summary aria-label="Dil seçimi">{lang.toUpperCase()} <Ikon ad="asagi" /></summary>
+        <ul>
+          <li>{lang === "tr" ? <span aria-current="true" lang="tr">Türkçe</span> : <a href="/" lang="tr">Türkçe</a>}</li>
+          <li>{lang === "en" ? <span aria-current="true" lang="en">English</span> : <a href="/en/" lang="en">English</a>}</li>
+          <li>{lang === "ar" ? <span aria-current="true" lang="ar">العربية</span> : <a href="/ar/" lang="ar" dir="rtl">العربية</a>}</li>
+        </ul>
+      </details>
+      <a class="btn btn-kum btn-kucuk ust-ara" href={telLink()} data-tel><Ikon ad="tel" />Hemen arayın</a>
+      <a class="yuvarlak-btn mobil-ara" href={telLink()} data-tel aria-label="Telefonla arayın"><Ikon ad="tel" /></a>
+      <button class="yuvarlak-btn menu-ac" id="menu-ac" type="button" aria-expanded="false" aria-controls="mobil-menu" aria-label="Menüyü aç"><Ikon ad="menu" /></button>
+    </div>
+  </div>
+  <nav class="mobil-menu" id="mobil-menu" aria-label="Mobil menü" hidden>
+    <div class="kap">
+      <ul>
+        <li><a href="/" aria-current={yolAdi === "/" ? "page" : undefined}>Ana Sayfa <Ikon ad="ok" /></a></li>
+        {menu.map((m) => <li><a href={m.url} aria-current={aktif(m.url) ? "page" : undefined}>{m.ad} <Ikon ad="ok" /></a></li>)}
+      </ul>
+      <div class="mobil-diller" aria-label="Dil seçimi">
+        {lang === "tr" ? <span aria-current="true">Türkçe</span> : <a href="/">Türkçe</a>}
+        {lang === "en" ? <span aria-current="true">English</span> : <a href="/en/" lang="en">English</a>}
+        {lang === "ar" ? <span aria-current="true">العربية</span> : <a href="/ar/" lang="ar" dir="rtl">العربية</a>}
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="icerik">
+  <slot />
+</main>
+
+<footer class="alt">
+  <div class="kap">
+    <div class="alt-grid">
+      <div class="alt-marka">
+        <Logo ters etiket={site.marka} />
+        <p>{site.kurulusYili}'ten beri umre, hac ve yurtdışı turları.</p>
+        {site.adres && <p class="alt-adres">{site.haritaLinki ? <a href={site.haritaLinki} target="_blank" rel="noopener">{site.adres}</a> : site.adres}</p>}
+        {instagramUrl && <a class="metin-link" style="color: var(--beyaz)" href={instagramUrl} rel="noopener" target="_blank"><Ikon ad="instagram" />@{site.instagram}</a>}
+      </div>
+      <div>
+        <h4>Turlar</h4>
+        <ul>
+          <li><a href="/umre-turlari/">Umre Turları</a></li>
+          <li><a href="/hac/">Hac</a></li>
+          <li><a href="/yurtdisi-turlari/">Yurtdışı Turları</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Bilgi</h4>
+        <ul>
+          <li><a href="/hac-ve-umre-rehberi/">Hac ve Umre Rehberi</a></li>
+          <li><a href="/hakkimizda/">Hakkımızda</a></li>
+          <li><a href="/iletisim/">İletişim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Belgeler</h4>
+        <div class="belgeler">
+          <div><b>TÜRSAB Belge No</b><span><Ekle deger={site.tursabBelgeNo} /></span></div>
+        </div>
+        <ul style="margin-top: 12px">
+          <li><a href="/kvkk-aydinlatma-metni/">KVKK Aydınlatma Metni</a></li>
+          <li><a href="/cerez-politikasi/">Çerez Politikası</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="alt-logolar">
+    {site.anlasmaliAcentalar.length > 0 && (
+      <div class="alt-ortak">
+        <p>Anlaşmalı acentamız</p>
+        <ul>
+          {site.anlasmaliAcentalar.map((a) => (
+            <li>
+              {a.url
+                ? <a class="ortak-logo" href={a.url} target="_blank" rel="noopener"><img src={a.logo} alt={a.ad} width="360" height="183" loading="lazy" /></a>
+                : <span class="ortak-logo"><img src={a.logo} alt={a.ad} width="360" height="183" loading="lazy" /></span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+      <div class="alt-ortak">
+        <p>TÜRSAB üyesidir</p>
+        <span class="tursab-rozet"><img src="/logo/tursab-logo.png" alt="TÜRSAB" width="480" height="134" loading="lazy" />{site.tursabBelgeNo && <small>Belge No: {site.tursabBelgeNo}</small>}</span>
+      </div>
+    </div>
+    <div class="alt-son">
+      <span>© {new Date().getFullYear()} {site.unvan}</span>
+      <span>Vergi Dairesi: {site.vergiDairesi} · Vergi No: {site.vergiNo}{site.mersisNo && ` · MERSİS No: ${site.mersisNo}`}</span>
+    </div>
+  </div>
+</footer>
+
+<div class="alt-bar" aria-label="Hızlı iletişim">
+  {altFiyat ? (
+    <p class="mini-fiyat"><small>{altFiyat.etiket}</small><strong>{altFiyat.deger}</strong></p>
+  ) : (
+    <a class="btn btn-beyaz-cizgi" href={telLink()} data-tel><Ikon ad="tel" />Arayın</a>
+  )}
+  <a class="btn btn-kum" href={waLink(waMesaj)} data-wa={waMesaj}><Ikon ad="wa" />WhatsApp</a>
+</div>
+<a class="btn btn-kum wa-yuzen" href={waLink(waMesaj)} data-wa={waMesaj}><Ikon ad="wa" />WhatsApp'tan yazın</a>
+
+<div class="bildirim" id="bildirim" role="status" aria-live="polite" hidden></div>
+<script type="application/json" id="site-ayar" set:html={JSON.stringify(ayar)} />
+
+<script is:inline>
+(function () {
+  var ayar = {};
+  try { ayar = JSON.parse(document.getElementById("site-ayar").textContent); } catch (e) {}
+
+  var bildirim = document.getElementById("bildirim");
+  var zamanlayici;
+  function goster(html) {
+    bildirim.innerHTML = html;
+    bildirim.hidden = false;
+    clearTimeout(zamanlayici);
+    zamanlayici = setTimeout(function () { bildirim.hidden = true; }, 6000);
+  }
+  function kacir(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+
+  // Ziyaretçi ölçümü (Umami, çerezsiz): WhatsApp ve telefon tıklamaları ayrı olay olarak sayılır.
+  function olay(ad, veri) { try { if (window.umami) window.umami.track(ad, veri); } catch (e) {} }
+  document.querySelectorAll("[data-wa]").forEach(function (a) {
+    a.addEventListener("click", function () { olay("WhatsApp tıklaması", { sayfa: location.pathname }); });
+  });
+  document.querySelectorAll("[data-tel]").forEach(function (a) {
+    a.addEventListener("click", function () { olay("Telefon tıklaması", { sayfa: location.pathname }); });
+  });
+
+  document.querySelectorAll("[data-wa]").forEach(function (a) {
+    if (ayar.whatsapp) { a.target = "_blank"; a.rel = "noopener"; return; }
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      goster("WhatsApp numarası henüz eklenmedi. Eklendiğinde bu düğme sohbeti şu hazır mesajla açacak:<br><b>" + kacir(a.getAttribute("data-wa")) + "</b>");
+    });
+  });
+  if (!ayar.telefon) {
+    document.querySelectorAll("[data-tel]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        goster("Telefon numarası henüz eklenmedi. Eklendiğinde bu düğme doğrudan arama başlatacak.");
+      });
+    });
+  }
+
+  var menuBtn = document.getElementById("menu-ac");
+  var menu = document.getElementById("mobil-menu");
+  function menuAyarla(acik) {
+    menu.hidden = !acik;
+    menuBtn.setAttribute("aria-expanded", String(acik));
+    menuBtn.setAttribute("aria-label", acik ? "Menüyü kapat" : "Menüyü aç");
+    menuBtn.querySelector("use").setAttribute("href", acik ? "#i-kapat" : "#i-menu");
+  }
+  menuBtn.addEventListener("click", function () { menuAyarla(menu.hidden); });
+
+  var dilSec = document.querySelector(".dil-sec");
+  document.addEventListener("click", function (e) {
+    if (dilSec && dilSec.open && !dilSec.contains(e.target)) dilSec.open = false;
+  });
+
+  // Bilgi formu: Web3Forms üzerinden şirket e-postasına gönderilir (site.json → formAnahtari).
+  document.querySelectorAll("form[data-talep]").forEach(function (form) {
+    var sonuc = form.querySelector(".form-sonuc");
+    var alan = function (ad) { return form.querySelector('[data-alan="' + ad + '"]'); };
+    function yaz(metin, iyi) { sonuc.textContent = metin; sonuc.hidden = false; sonuc.classList.toggle("iyi", !!iyi); }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!alan("ad").value.trim() || !alan("telefon").value.trim()) { yaz("Lütfen adınızı ve telefon numaranızı yazın."); return; }
+      if (alan("telefon").value.replace(/\D/g, "").length < 10) { yaz("Lütfen telefon numaranızı alan koduyla birlikte yazın."); return; }
+      if (!alan("kvkk").checked) { yaz("Devam etmek için KVKK onay kutusunu işaretleyin."); return; }
+      if (!ayar.formAnahtari) {
+        yaz("Form gönderimi henüz bağlanmadı. Lütfen WhatsApp'tan yazın ya da bizi arayın.");
+        return;
+      }
+      var veri = new FormData(form);
+      veri.append("access_key", ayar.formAnahtari);
+      veri.append("subject", "Web sitesi bilgi talebi: " + (alan("secim") ? alan("secim").value : form.querySelector("[name=Konu]").value) + " · " + alan("ad").value.trim());
+      veri.append("from_name", ayar.marka + " web sitesi");
+      veri.append("Sayfa", location.href);
+      veri.delete("kvkk");
+      veri.append("KVKK onayı", "Verildi");
+      var dugme = form.querySelector("button[type=submit]");
+      dugme.disabled = true;
+      fetch("https://api.web3forms.com/submit", { method: "POST", body: veri, headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(); }); })
+        .then(function () {
+          olay("Form gönderildi", { konu: form.querySelector("[name=Konu]").value });
+          form.reset();
+          yaz("Teşekkürler, talebiniz bize ulaştı. En kısa sürede sizi arayacağız.", true);
+        })
+        .catch(function () { yaz("Form gönderilemedi. Lütfen WhatsApp'tan yazın ya da bizi arayın."); })
+        .finally(function () { dugme.disabled = false; });
+    });
+  });
+})();
+</script>
+</body>
+</html>

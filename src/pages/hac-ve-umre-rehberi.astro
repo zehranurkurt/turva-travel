@@ -1,0 +1,180 @@
+---
+import Temel from "../layouts/Temel.astro";
+import SayfaBasligi from "../components/SayfaBasligi.astro";
+import Ikon from "../components/Ikon.astro";
+import { waLink } from "../lib/veri";
+import rehber from "../data/rehber-sorular.json";
+
+type CevapBlok = string | { liste: string[] };
+const duzMetin = (c: CevapBlok[]) => c.map((b) => (typeof b === "string" ? b : b.liste.join(". "))).join(" ");
+
+const yol = [{ ad: "Ana Sayfa", url: "/" }, { ad: "Hac ve Umre Rehberi" }];
+const bolumler = [
+  { id: "umre-nedir", ad: "Umre nedir?" },
+  { id: "nasil-yapilir", ad: "Umre nasıl yapılır?" },
+  { id: "ihram-yasaklari", ad: "İhram yasakları" },
+  { id: "hazirlik-listesi", ad: "Hazırlık listesi" },
+  { id: "belgeler", ad: "Gerekli belgeler" },
+  { id: "sorular", ad: "Sık sorulan sorular" },
+];
+const liste = [
+  { grup: "Belgeler", maddeler: ["Pasaport", "Vize belgesinin çıktısı", "Menenjit aşı kartı", "Nüfus cüzdanı", "Kafile bilgileri ve uçuş saatleri", "Bir miktar Suudi riyali"] },
+  { grup: "Giyim", maddeler: ["İki takım ihram örtüsü (erkekler)", "İhram kemeri (erkekler)", "Rahat tesettür kıyafetleri (kadınlar)", "Alışık olduğunuz rahat ayakkabı", "Terlik", "Hafif bir hırka (otel ve mescitler klimalı)"] },
+  { grup: "Sağlık", maddeler: ["Düzenli kullandığınız ilaçlar ve reçeteleri", "Ağrı kesici ve ateş düşürücü", "Yara bandı ve pişik kremi", "Güneş gözlüğü ve şemsiye"] },
+  { grup: "Diğer", maddeler: ["Küçük sırt ya da bel çantası", "Ayakkabı torbası", "Telefon şarj aleti ve taşınabilir şarj cihazı", "Priz adaptörü", "Dua kitapçığı ve tesbih", "Kokusuz sabun ve şampuan (ihramlıyken)"] },
+];
+const ld = [{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "Umre nasıl yapılır?",
+  step: ["İhrama girmek", "Tavaf", "Tavaf namazı", "Sa'y", "Tıraş ve ihramdan çıkış"].map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s })),
+}, {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: rehber.gruplar.flatMap((g) => g.sorular).map((s) => ({
+    "@type": "Question", name: s.soru,
+    acceptedAnswer: { "@type": "Answer", text: duzMetin(s.cevap as CevapBlok[]) },
+  })),
+}];
+---
+<Temel
+  baslik="Hac ve Umre Rehberi: Umre Nasıl Yapılır, Hazırlık Listesi ve Sık Sorulan Sorular"
+  aciklama="Umre nedir, adım adım nasıl yapılır? İhram yasakları, hazırlık listesi, gerekli belgeler ve hac ile umre hakkında sık sorulan sorular."
+  yol={yol}
+  jsonLd={ld}
+  waMesaj="Merhaba, umre hakkında bir sorum var."
+>
+  <SayfaBasligi
+    yol={yol}
+    ustBaslik="Hac ve umre rehberi"
+    baslik="Hac ve umreye hazırlanırken bilmeniz gerekenler"
+    aciklama="Umrenin nasıl yapıldığını, ihramlıyken nelere dikkat edeceğinizi, yanınıza neler alacağınızı ve hac ile umre hakkında en çok sorulanları sade bir dille anlattık."
+  />
+
+  <section class="bolum">
+    <div class="kap metin-duzen">
+      <nav class="icindekiler" aria-label="Bu sayfada">
+        <p>Bu sayfada</p>
+        {bolumler.map((b) => <a href={`#${b.id}`}>{b.ad}</a>)}
+      </nav>
+
+      <article class="metin">
+        <h2 id="umre-nedir">Umre nedir?</h2>
+        <p>Umre, sözlükte "ziyaret" anlamına gelir. Dinî bir terim olarak; ihrama girip Kâbe'yi tavaf etmek, Safa ile Merve arasında sa'y yapmak ve tıraş olarak ihramdan çıkmaktan oluşan ibadettir. Hacdan farklı olarak belirli bir vakti yoktur; yılın her döneminde yapılabilir.</p>
+        <p>Hanefî mezhebine göre, gücü yeten bir Müslümanın ömründe bir kez umre yapması müekked sünnettir. Peygamber Efendimiz (s.a.v.) hayatında dört kez umre yapmıştır.</p>
+        <p class="not-kutu">Hanefî mezhebine göre arefe günü ile Kurban Bayramı'nın dört gününde umre yapmak mekruhtur. Programlarımızın tarihleri buna göre planlanır.</p>
+
+        <h2 id="nasil-yapilir">Umre nasıl yapılır?</h2>
+        <p>Umre beş adımdan oluşur. Hocalarımız her adımda kafilenize eşlik eder; ilk umrenizi onlarla birlikte yaparsınız.</p>
+        <ol class="adimlar">
+          <li>
+            <h3>İhrama girmek</h3>
+            <p>Mikat sınırını geçmeden ihrama girilir. Önce gusül ya da abdest alınır. Erkekler dikişsiz iki parça ihram örtüsüne bürünür; kadınlar tesettürlü normal kıyafetleriyle ihrama girer. Kerahat vakti değilse iki rekât ihram namazı kılınır, umreye niyet edilir ve telbiye getirilir. Medine'den Mekke'ye giderken mikat yeri Zülhuleyfe'dir (Ebyar Ali).</p>
+            <p class="dua">Lebbeyk Allâhümme lebbeyk, lebbeyke lâ şerîke leke lebbeyk, inne'l-hamde ve'n-ni'mete leke ve'l-mülk, lâ şerîke lek.<small>Telbiye</small></p>
+          </li>
+          <li>
+            <h3>Tavaf</h3>
+            <p>Mescid-i Haram'a varınca Hacerü'l-Esved hizasından başlanır ve Kâbe sol tarafta kalacak şekilde yedi şavt tavaf yapılır. Telbiye tavafa başlarken kesilir. Erkekler bu tavafta ihramın sağ omzunu açık bırakır ve ilk üç şavtta kısa adımlarla, çalımlı bir yürüyüşle yürür.</p>
+          </li>
+          <li>
+            <h3>Tavaf namazı</h3>
+            <p>Tavaftan sonra mümkünse Makam-ı İbrahim'in arkasında, kalabalıksa Mescid-i Haram'ın uygun bir yerinde iki rekât tavaf namazı kılınır. Ardından zemzem içilir.</p>
+          </li>
+          <li>
+            <h3>Sa'y</h3>
+            <p>Safa tepesinden başlanarak Merve'ye yürünür; bu bir şavttır. Merve'den Safa'ya dönüş ikinci şavttır. Yedinci şavt Merve'de tamamlanır. Erkekler yeşil ışıklarla işaretli bölümde biraz hızlanarak yürür.</p>
+          </li>
+          <li>
+            <h3>Tıraş ve ihramdan çıkış</h3>
+            <p>Erkekler saçlarını kazıtır ya da kısaltır; kazıtmak daha faziletlidir. Hanefî mezhebine göre başın en az dörtte birindeki saçların parmak boğumu kadar kısaltılması gerekir. Kadınlar saçlarının ucundan bir miktar keser. Tıraşla birlikte ihram yasakları sona erer ve umre tamamlanır.</p>
+          </li>
+        </ol>
+
+        <h2 id="ihram-yasaklari">İhram yasakları</h2>
+        <p>İhrama girdiğiniz andan tıraş olana kadar aşağıdakiler yasaktır:</p>
+        <ul>
+          <li>Erkeklerin dikişli elbise giymesi ve başını örtmesi</li>
+          <li>Kadınların yüzünü, yüze değecek şekilde örtmesi</li>
+          <li>Saç, sakal ve vücut kıllarını kesmek ya da koparmak</li>
+          <li>Tırnak kesmek</li>
+          <li>Koku sürünmek; kokulu sabun, şampuan ve krem kullanmak</li>
+          <li>Kara hayvanlarını avlamak, Harem bölgesindeki bitki ve ağaçları koparmak</li>
+          <li>Eşler arası cinsel yakınlık, tartışma ve kötü söz</li>
+        </ul>
+        <p class="not-kutu">Bu yasaklardan birini bilmeden ya da unutarak işlerseniz hocanıza danışın. Gerekli kefaretin ne olduğunu size hocalarımız anlatır.</p>
+
+        <h2 id="hazirlik-listesi">Hazırlık listesi</h2>
+        <p>Valizinizi hazırlarken maddeleri işaretleyebilirsiniz. İşaretleriniz bu cihazda saklanır.</p>
+        <p class="kontrol-ozet" id="kontrol-ozet" aria-live="polite"></p>
+        <div id="kontrol-listesi" style="display: grid; gap: 28px">
+          {liste.map((g, gi) => (
+            <div class="kontrol-grup">
+              <h3>{g.grup}</h3>
+              {g.maddeler.map((m, mi) => (
+                <label class="kontrol" for={`k-${gi}-${mi}`}><input type="checkbox" id={`k-${gi}-${mi}`} /><span>{m}</span></label>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <h2 id="belgeler">Gerekli belgeler</h2>
+        <ul>
+          <li><strong>Pasaport:</strong> Dönüş tarihinden itibaren en az 6 ay geçerli olmalı.</li>
+          <li><strong>Vesikalık fotoğraf:</strong> Beyaz fonlu, yeni çekilmiş, biyometrik.</li>
+          <li><strong>Menenjit aşısı:</strong> Suudi Arabistan, umre ziyaretçilerinden menenjit (ACYW) aşısı ister. Aşının seyahatten en az 10 gün önce yapılmış olması gerekir. Aşıyı Sağlık Bakanlığı'nın seyahat sağlığı merkezlerinde yaptırıp aşı kartınızı alabilirsiniz.</li>
+          <li><strong>18 yaş altı:</strong> Anne ve babasından biri ya da ikisi olmadan seyahat edecekse noter onaylı muvafakatname.</li>
+        </ul>
+        <p class="not-kutu">Suudi Arabistan'ın giriş şartları zaman zaman değişebilir. Kayıt sırasında size güncel belge listesini iletiyoruz.</p>
+
+        <h2 id="sorular">Sık sorulan sorular</h2>
+        <p>Hac ve umre hakkında en çok sorulan soruları konularına göre derledik. Cevabını görmek için sorunun üzerine dokunun.</p>
+        {rehber.gruplar.map((g) => (
+          <div class="rehber-grup">
+            <h3>{g.baslik}</h3>
+            <div class="sss-liste">
+              {g.sorular.map((s) => (
+                <details>
+                  <summary>{s.soru}<Ikon ad="arti" /></summary>
+                  <div class="rehber-cevap">
+                    {(s.cevap as CevapBlok[]).map((b) => typeof b === "string" ? <p>{b}</p> : <ul>{b.liste.map((m) => <li>{m}</li>)}</ul>)}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <h2>Sorunuz mu var?</h2>
+        <p>Rehberde cevabını bulamadığınız her soru için bize yazabilirsiniz. Dinî konulardaki sorularınızı hocalarımız yanıtlar.</p>
+        <div class="btn-satir" style="font-family: var(--font-baslik)">
+          <a class="btn btn-ana" href={waLink("Merhaba, umre hakkında bir sorum var.")} data-wa="Merhaba, umre hakkında bir sorum var."><Ikon ad="wa" />WhatsApp'tan sorun</a>
+          <a class="btn btn-cizgi" href="/umre-turlari/">Umre programlarını görün</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script is:inline>
+  (function () {
+    var kutular = document.querySelectorAll("#kontrol-listesi input");
+    var ozet = document.getElementById("kontrol-ozet");
+    var anahtar = "turva-hazirlik";
+    var kayit = {};
+    try { kayit = JSON.parse(localStorage.getItem(anahtar) || "{}"); } catch (e) {}
+    function guncelle() {
+      var sayi = 0;
+      kutular.forEach(function (k) { if (k.checked) sayi++; });
+      ozet.textContent = sayi + " / " + kutular.length + " madde hazır";
+    }
+    kutular.forEach(function (k) {
+      k.checked = !!kayit[k.id];
+      k.addEventListener("change", function () {
+        kayit[k.id] = k.checked;
+        try { localStorage.setItem(anahtar, JSON.stringify(kayit)); } catch (e) {}
+        guncelle();
+      });
+    });
+    guncelle();
+  })();
+  </script>
+</Temel>

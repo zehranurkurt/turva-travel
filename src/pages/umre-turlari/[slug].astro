@@ -1,0 +1,159 @@
+---
+import Temel from "../../layouts/Temel.astro";
+import SayfaBasligi from "../../components/SayfaBasligi.astro";
+import TarihHat from "../../components/TarihHat.astro";
+import OtelKarti from "../../components/OtelKarti.astro";
+import ProgramKarti from "../../components/ProgramKarti.astro";
+import IletisimBandi from "../../components/IletisimBandi.astro";
+import Ikon from "../../components/Ikon.astro";
+import type { Tur } from "../../lib/veri";
+import {
+  turlar, site, kategoriAdi, fiyat, tlKarsilik, kurNotu, yil, tarihTam, tarihGunAy, waLink, telLink,
+} from "../../lib/veri";
+
+export function getStaticPaths() {
+  return turlar.map((tur) => ({ params: { slug: tur.slug }, props: { tur } }));
+}
+interface Props { tur: Tur }
+const { tur } = Astro.props;
+
+const tamAd = `${tur.baslik} ${yil(tur.gidis)}`;
+const rozet = { standart: "rozet-standart", luks: "rozet-luks", ozel: "rozet-ozel" }[tur.kategori];
+const mesaj = `Merhaba, ${tarihGunAy(tur.gidis)} ${yil(tur.gidis)} tarihli ${tur.baslik} hakkında bilgi almak istiyorum.`;
+const formSecenegi = `Umre: ${tur.baslik} · ${tarihGunAy(tur.gidis)} ${yil(tur.gidis)}`;
+const odalar = [
+  { ad: "4 kişilik oda", aciklama: "Dört kişi aynı odada", deger: tur.fiyatlar.dortlu },
+  { ad: "3 kişilik oda", aciklama: "Üç kişi aynı odada", deger: tur.fiyatlar.uclu },
+  { ad: "2 kişilik oda", aciklama: "İki kişi aynı odada", deger: tur.fiyatlar.ikili },
+];
+const benzer = turlar
+  .filter((t) => t.slug !== tur.slug)
+  .sort((a, b) => Number(b.kategori === tur.kategori) - Number(a.kategori === tur.kategori))
+  .slice(0, 2);
+
+const yolListesi = [{ ad: "Ana Sayfa", url: "/" }, { ad: "Umre Turları", url: "/umre-turlari/" }, { ad: tamAd }];
+const aciklama = `${tarihTam(tur.gidis)} – ${tarihTam(tur.donus)}, ${tur.gun} günlük ${kategoriAdi[tur.kategori].toLowerCase()} umre. Kişi başı ${fiyat(tur.enDusukFiyat, tur.paraBirimi)}'dan başlayan fiyatlar, oteller ve gün gün program.`;
+const ld = [{
+  "@context": "https://schema.org",
+  "@type": "TouristTrip",
+  name: tamAd,
+  description: tur.kisaAciklama,
+  touristType: "Umre",
+  provider: { "@type": "TravelAgency", name: site.marka, url: `https://${site.alanAdi}/` },
+  offers: odalar.map((o) => ({
+    "@type": "Offer", name: o.ad, price: o.deger, priceCurrency: tur.paraBirimi,
+    availability: "https://schema.org/InStock", url: new URL(tur.url, Astro.site).href,
+  })),
+}];
+---
+<Temel
+  baslik={`${tamAd}: ${tur.gun} Günlük Umre Programı`}
+  aciklama={aciklama}
+  yol={yolListesi}
+  jsonLd={ld}
+  waMesaj={mesaj}
+  altFiyat={{ etiket: "4 kişilik odada kişi başı", deger: fiyat(tur.fiyatlar.dortlu, tur.paraBirimi) }}
+  gorsel={tur.gorsel || "medine-mescid-i-nebevi"}
+  gorselAciklama={tamAd}
+>
+  <SayfaBasligi yol={yolListesi} baslik={tamAd} aciklama={tur.kisaAciklama}>
+    <div class="tur-meta">
+      <span class:list={["rozet", rozet]}>{kategoriAdi[tur.kategori]}</span>
+      <span class="kalkis"><Ikon ad="saat" />{tur.gun} gün, {tur.gece} gece</span>
+      {tur.ornek && <span class="ornek">Örnek program</span>}
+    </div>
+    <div class="tarih-kutu"><TarihHat gidis={tur.gidis} donus={tur.donus} gun={tur.gun} /></div>
+  </SayfaBasligi>
+
+  <nav class="sekme-nav" aria-label="Program bölümleri">
+    <div class="kap">
+      <ul>
+        <li><a href="#program">Gün gün program</a></li>
+        <li><a href="#oteller">Oteller</a></li>
+        <li><a href="#fiyatlar">Fiyatlar</a></li>
+        <li><a href="#dahil">Dahil / hariç</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="kap tur-duzen">
+    <div class="tur-ana">
+      {tur.taslakNotu && <p class="taslak-notu"><Ikon ad="bilgi" /><span>{tur.taslakNotu}</span></p>}
+
+      <section class="detay-bolum" id="program" aria-labelledby="h-program">
+        <h2 id="h-program">Gün gün program</h2>
+        <ol class="gun-liste">
+          {tur.program.map((g) => (
+            <li><small>{g.gun}</small><h3>{g.baslik}</h3><p>{g.aciklama}</p></li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="detay-bolum" id="oteller" aria-labelledby="h-oteller">
+        <h2 id="h-oteller">Oteller ve Harem'e mesafe</h2>
+        <p class="giris-yazi">Mesafeler otel kapısından ölçülmüştür. Yürüme süreleri sakin bir tempoya göre hesaplanmıştır.</p>
+        <div class="otel-grid iki">
+          {tur.konaklamaDetay.map(({ otel, gece }) => <OtelKarti otel={otel} gece={gece} cizgili />)}
+        </div>
+        <p class="taslak-notu"><Ikon ad="bilgi" /><span>Otel adları, havayolu ve uçuş saatleri kayıt sırasında size telefonla bildirilir. Merak ettiğiniz her şeyi <a href={telLink()} data-tel>bizi arayarak</a> ya da <a href={waLink(mesaj)} data-wa={mesaj}>WhatsApp'tan</a> sorabilirsiniz.</span></p>
+      </section>
+
+      <section class="detay-bolum" id="fiyatlar" aria-labelledby="h-fiyatlar">
+        <h2 id="h-fiyatlar">Oda tipine göre fiyatlar</h2>
+        <div class="tablo-kap">
+          <table class="tablo">
+            <thead><tr><th scope="col">Oda tipi</th><th scope="col" class="sayi">Kişi başı</th></tr></thead>
+            <tbody>
+              {odalar.map((o) => (
+                <tr><th scope="row"><strong>{o.ad}</strong><br /><span style="color: var(--tas); font-weight: 500">{o.aciklama}</span></th><td class="sayi">{fiyat(o.deger, tur.paraBirimi)}{tlKarsilik(o.deger, tur.paraBirimi) && <span class="tl">{tlKarsilik(o.deger, tur.paraBirimi)}</span>}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul class="not-liste">{tur.fiyatNotlari.map((n) => <li>{n}</li>)}{tur.paraBirimi !== "TRY" && <li>{kurNotu}</li>}</ul>
+        <div class="btn-satir">
+          <a class="btn btn-ana" href={waLink(mesaj)} data-wa={mesaj}><Ikon ad="wa" />WhatsApp'tan yer ayırtın</a>
+          <a class="btn btn-cizgi" href="#iletisim">Ön kayıt formu</a>
+        </div>
+      </section>
+
+      <section class="detay-bolum" id="dahil" aria-labelledby="h-dahil">
+        <h2 id="h-dahil">Fiyata dahil olanlar ve olmayanlar</h2>
+        <div class="dahil-grid">
+          <div>
+            <h3>Fiyata dahil</h3>
+            <ul class="isaret-liste evet">{tur.dahilListe.map((d) => <li><Ikon ad="tik" />{d}</li>)}</ul>
+          </div>
+          <div>
+            <h3>Fiyata dahil değil</h3>
+            <ul class="isaret-liste hayir">{tur.haricListe.map((d) => <li><Ikon ad="carpi" />{d}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="fiyat-kutu" aria-label="Fiyat özeti">
+      <h2>Kişi başı fiyatlar</h2>
+      <dl class="fiyat-satirlar">
+        {odalar.map((o) => <div><dt>{o.ad}</dt><dd>{fiyat(o.deger, tur.paraBirimi)}{tlKarsilik(o.deger, tur.paraBirimi) && <span class="tl">{tlKarsilik(o.deger, tur.paraBirimi)}</span>}</dd></div>)}
+      </dl>
+      <small>{tarihGunAy(tur.gidis)} – {tarihGunAy(tur.donus)} · {tur.gun} gün</small>
+      <a class="btn btn-ana" href={waLink(mesaj)} data-wa={mesaj}><Ikon ad="wa" />WhatsApp'tan yazın</a>
+      <a class="btn btn-cizgi" href={telLink()} data-tel><Ikon ad="tel" />Hemen arayın</a>
+      <a class="metin-link" href="#iletisim">Ön kayıt formunu doldurun <Ikon ad="ok" /></a>
+    </aside>
+  </div>
+
+  {benzer.length > 0 && (
+    <section class="bolum zemin-krem" aria-labelledby="h-benzer">
+      <div class="kap">
+        <div class="bolum-bas"><h2 id="h-benzer">Diğer umre programlarımız</h2></div>
+        <div class="benzer-grid">{benzer.map((t) => <ProgramKarti tur={t} />)}</div>
+        <p class="tumu-link"><a class="btn btn-cizgi" href="/umre-turlari/">Tüm programları görün <Ikon ad="ok" /></a></p>
+      </div>
+    </section>
+  )}
+
+  <IletisimBandi konu="Umre" secili={formSecenegi} waMesaj={mesaj} />
+</Temel>

@@ -1,0 +1,58 @@
+{
+  "sira": 1,
+  "ornek": false,
+  "baslik": "Tanzanya & Zanzibar Safari ve Kabile Turu",
+  "kisaAciklama": "Tarangire'de safari ve Masai kabilesi, ardından Zanzibar'da Safari Blue tekne turu, baharat bahçesi ve Stone Town.",
+  "aciklama": "Tanzanya'dan Zanzibar'a uzanan 7 günlük turumuzda Tarangire Milli Parkı'nda safari yapıyor, Masai kabilesini ziyaret edip yöresel alışveriş yapıyoruz. Zanzibar'da Safari Blue tekne turuyla Kaplumbağa adası ve kum adasına gidiyor, baharat bahçesini geziyor, Stone Town'un tarihi sokaklarında yöresel yemeklerin tadına bakıyoruz.",
+  "sure": "7 gün",
+  "sehirler": [
+    "Tanzanya",
+    "Zanzibar"
+  ],
+  "tarihler": [
+    {
+      "etiket": "Sömestr tatili",
+      "gidis": "2027-01-23",
+      "donus": "2027-01-29"
+    },
+    {
+      "etiket": "Yaz tatili",
+      "gidis": "2027-07-10",
+      "donus": "2027-07-16"
+    }
+  ],
+  "fiyatlar": [],
+  "paraBirimi": "USD",
+  "konaklama": "",
+  "onecikanlar": [
+    "Tarangire Milli Parkı'nda safari",
+    "Masai kabile gezisi ve yöresel alışveriş",
+    "Zanzibar'da Safari Blue tekne turu",
+    "Baharat bahçesi",
+    "Stone Town ve yöresel yemekler",
+    "Kaplumbağa adası ve kum adası"
+  ],
+  "guzergah": [],
+  "tanitim": [],
+  "program": [],
+  "dahil": [],
+  "haric": [],
+  "notlar": [
+    "Program kesinleşecektir.",
+    "Fiyat ve kesin program için bize yazın."
+  ],
+  "fotolar": [
+    {
+      "dosya": "tanzanya-zebralar",
+      "aciklama": "Tanzanya'da zebralar"
+    },
+    {
+      "dosya": "tanzanya-safari",
+      "aciklama": "Safari aracıyla milli parkta"
+    },
+    {
+      "dosya": "zanzibar-tekneler",
+      "aciklama": "Zanzibar kıyısında geleneksel tekneler"
+    }
+  ]
+}

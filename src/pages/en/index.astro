@@ -1,0 +1,19 @@
+---
+import Temel from "../../layouts/Temel.astro";
+import Ikon from "../../components/Ikon.astro";
+import { waLink } from "../../lib/veri";
+const mesaj = "Hello, I would like information about your Umrah tours.";
+---
+<Temel baslik="Turva Travel | Umrah, Hajj and International Tours" tamBaslik aciklama="Umrah, Hajj and international tours. The English version of our website is coming soon." lang="en" waMesaj={mesaj} indekslenmesin>
+  <section class="bolum">
+    <div class="kap bos-sayfa">
+      <span class="ust-baslik">English</span>
+      <h1 style="font-size: clamp(32px, 4.6vw, 48px)">Our English website is coming soon</h1>
+      <p style="font-size: 19px; color: var(--tas); max-width: 36rem">Turva Travel organises Umrah, Hajj and international tours. For dates, hotels and prices, please message us on WhatsApp.</p>
+      <div class="btn-satir">
+        <a class="btn btn-ana" href={waLink(mesaj)} data-wa={mesaj}><Ikon ad="wa" />Message us on WhatsApp</a>
+        <a class="btn btn-cizgi" href="/" lang="tr">Türkçe siteye dönün</a>
+      </div>
+    </div>
+  </section>
+</Temel>

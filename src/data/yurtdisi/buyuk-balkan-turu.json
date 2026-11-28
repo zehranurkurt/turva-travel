@@ -1,0 +1,74 @@
+{
+  "sira": 5,
+  "ornek": false,
+  "baslik": "Büyük Balkan Turu",
+  "kisaAciklama": "Yeryüzünün eşsiz güzelliğini sunan tarih ve kültürel zenginliği Balkanlar.",
+  "aciklama": "Saraybosna'dan Priştine'ye; Bosna-Hersek, Arnavutluk, Karadağ, Makedonya ve Kosova'yı kapsayan 6 gün 5 gecelik Balkan turu.",
+  "sure": "6 gün, 5 gece",
+  "sehirler": [
+    "Saraybosna",
+    "Arnavutluk",
+    "Karadağ",
+    "Makedonya",
+    "Kosova",
+    "Priştine"
+  ],
+  "tarihler": [],
+  "fiyatlar": [
+    1100,
+    990
+  ],
+  "paraBirimi": "EUR",
+  "konaklama": "4 yıldızlı oteller",
+  "onecikanlar": [],
+  "guzergah": [
+    "Saraybosna'ya varış",
+    "Saraybosna → Arnavutluk",
+    "Arnavutluk → Karadağ → Makedonya",
+    "Kosova (Priştine) → dönüş"
+  ],
+  "tanitim": [
+    {
+      "baslik": "Saraybosna",
+      "metin": "Saraybosna, 15. yüzyılda İshak Bey ve İsa Bey öncülüğünde Osmanlılar tarafından kurulan, Avrupa'nın kültürel ve dini çeşitliliğiyle \"Avrupa'nın Kudüs'ü\" olarak anılan köklü bir şehirdir. Osmanlı (1463-1878) ve Avusturya-Macaristan (1878-1918) dönemlerinde gelişip 1984 Kış Olimpiyatları'na ev sahipliği yapmış, 1990'larda yoğun savaş hasarı alsa da yeniden yapılanmıştır."
+    },
+    {
+      "baslik": "Priştine",
+      "metin": "Priştine, MÖ 2. yüzyıla dayanan köklü tarihiyle Balkanlar'ın kültürel ve idari merkezlerinden biridir. MS 6. yüzyılda Justiniana Secunda adıyla yeniden inşa edilen şehir, 1389'daki Kosova Savaşı sonrası Osmanlı yönetimine girerek uzun süre Osmanlı kültürünü yansıtmış, 2008'den bu yana ise bağımsız Kosova'nın başkenti olarak modern bir yapıya kavuşmuştur."
+    },
+    {
+      "baslik": "Arnavutluk",
+      "metin": "Arnavutluk tarihi, İlirya kökenlerine dayanan, Orta Çağ'da Osmanlı hakimiyetine giren (yaklaşık 1385-1912) ve 20. yüzyılda bağımsızlık kazanan Balkanlar'ın en eski halklarından birinin hikayesidir. 1912'de bağımsız olan ülke, iki dünya savaşı arası monarşi, ardından 50 yıl süren baskıcı Enver Hoca komünist rejimi sonrası 1991'de çok partili demokrasiye geçmiştir."
+    },
+    {
+      "baslik": "Karadağ",
+      "metin": "Karadağ (Montenegro) tarihi, Orta Çağ'da Zeta Prensliği olarak başlayıp, yüzyıllarca Osmanlı hakimiyetinde (15.-19. yy) özerk kalan, 1878 Berlin Antlaşması ile bağımsızlığını kazanan, 20. yy'da Yugoslavya'nın parçası olan ve 2006'da barışçıl referandumla tekrar bağımsızlığını kazanan zengin ve çok kültürlü bir Balkan devletidir."
+    },
+    {
+      "baslik": "Makedonya",
+      "metin": "Makedonya tarihi, antik dönemde Büyük İskender ile zirveye ulaşan krallıktan, Roma ve Bizans egemenliğine, 500 yılı aşkın Osmanlı yönetimine ve 20. yüzyıl Yugoslavya dönemine uzanan karmaşık bir süreçtir. 1991'de bağımsızlığını ilan eden Kuzey Makedonya, Balkanlar'da zengin kültürel ve etnik mirasın kesişim noktasıdır."
+    },
+    {
+      "baslik": "Kosova",
+      "metin": "Kosova tarihi, 1389 \"I. Kosova Savaşı\" ile başlayan ve 5 asırdan fazla süren Osmanlı idaresi (1389-1912) altında şekillenmiş, bölgeye İslamiyet ve Türk kültürü taşınmıştır. Balkan Savaşları sonrası Sırbistan'a geçen bölge, Yugoslavya döneminde özerklik kazanmış, 1999 NATO müdahalesinin ardından BM yönetimine girmiş ve 17 Şubat 2008'de bağımsızlığını ilan etmiştir."
+    }
+  ],
+  "program": [],
+  "dahil": [],
+  "haric": [],
+  "notlar": [],
+  "fotolar": [
+    {
+      "dosya": "balkan-mostar",
+      "aciklama": "Mostar Köprüsü"
+    },
+    {
+      "dosya": "balkan-karadag",
+      "aciklama": "Karadağ kıyıları"
+    },
+    {
+      "dosya": "balkan-mostar-2",
+      "aciklama": "Mostar Köprüsü ve Neretva Nehri"
+    }
+  ]
+}

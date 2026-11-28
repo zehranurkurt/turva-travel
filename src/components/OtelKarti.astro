@@ -1,0 +1,19 @@
+---
+import type { Otel } from "../lib/veri";
+import Mesafe from "./Mesafe.astro";
+interface Props { otel: Otel; gece?: number; ust?: string; cizgili?: boolean }
+const { otel, gece, ust, cizgili = false } = Astro.props;
+---
+<article class:list={["otel", { cizgili }]}>
+  <div class="otel-ic">
+    <p class="otel-sehir">
+      <span>{ust ?? otel.sehir}{gece ? ` · ${gece} gece` : ""}</span>
+      {otel.ornek && <span class="ornek">Örnek</span>}
+    </p>
+    <h3>{otel.tanim}</h3>
+    {otel.yildiz > 0 && <p><span class="yildiz" aria-label={`${otel.yildiz} yıldız`}>{"★".repeat(otel.yildiz)}</span></p>}
+    <p>{otel.aciklama}</p>
+    <ul class="otel-ozellik">{otel.ozellikler.map((o) => <li>{o}</li>)}</ul>
+    {otel.mesafeM > 0 ? <Mesafe m={otel.mesafeM} aciklama={otel.mesafeAciklama} /> : otel.mesafeAciklama && <p class="otel-mesafe-yazi">{otel.mesafeAciklama}</p>}
+  </div>
+</article>

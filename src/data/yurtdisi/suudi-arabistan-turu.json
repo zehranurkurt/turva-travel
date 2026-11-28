@@ -1,0 +1,54 @@
+{
+  "sira": 7,
+  "ornek": false,
+  "baslik": "Suudi Arabistan Turu",
+  "kisaAciklama": "Taif, Mekke, Cidde, Yanbu, Bedir, Medine ve Ula'yı kapsayan 9 günlük tur.",
+  "aciklama": "Taif'ten başlayıp Mekke, Cidde, Yanbu ve Bedir üzerinden Medine'ye, oradan Ula'ya uzanan 9 günlük Suudi Arabistan turu.",
+  "sure": "9 gün",
+  "sehirler": [
+    "Taif",
+    "Mekke",
+    "Cidde",
+    "Yanbu",
+    "Bedir",
+    "Medine",
+    "Ula"
+  ],
+  "tarihler": [
+    {
+      "etiket": "",
+      "gidis": "2027-11-13",
+      "donus": "2027-11-21"
+    }
+  ],
+  "fiyatlar": [
+    1700,
+    1600
+  ],
+  "paraBirimi": "USD",
+  "konaklama": "4 yıldızlı oteller",
+  "onecikanlar": [],
+  "guzergah": [
+    "Taif'e varış (13 Kasım 2027)",
+    "Taif → Mekke (14 Kasım 2027)",
+    "Mekke → Cidde (17 Kasım 2027)",
+    "Cidde → Yanbu → Bedir → Medine (18 Kasım 2027)",
+    "Medine → Ula (20 Kasım 2027)",
+    "Ula → Medine, dönüş (21 Kasım 2027)"
+  ],
+  "tanitim": [],
+  "program": [],
+  "dahil": [],
+  "haric": [],
+  "notlar": [],
+  "fotolar": [
+    {
+      "dosya": "suudi-ula",
+      "aciklama": "Ula'nın kaya oluşumları"
+    },
+    {
+      "dosya": "suudi-taif",
+      "aciklama": "Taif"
+    }
+  ]
+}

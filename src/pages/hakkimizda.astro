@@ -1,0 +1,120 @@
+---
+import Temel from "../layouts/Temel.astro";
+import SayfaBasligi from "../components/SayfaBasligi.astro";
+import Foto from "../components/Foto.astro";
+import Ekle from "../components/Ekle.astro";
+import Ikon from "../components/Ikon.astro";
+import { site, instagramUrl, waLink, telLink } from "../lib/veri";
+
+const yol = [{ ad: "Ana Sayfa", url: "/" }, { ad: "Hakkımızda" }];
+const mesaj = "Merhaba, bilgi almak istiyorum.";
+---
+<Temel
+  baslik="Hakkımızda"
+  aciklama={`${site.marka}, ${site.kurulusYili} yılında Ankara'da kurulan umre, hac ve yurtdışı turları acentasıdır. Ofisimiz, şirket ve belge bilgilerimiz.`}
+  yol={yol}
+  gorsel="medine-mescid-i-nebevi"
+>
+  <SayfaBasligi
+    yol={yol}
+    ustBaslik="Hakkımızda"
+    baslik="Umreyi sade, açık ve huzurlu bir yolculuk olarak sunuyoruz"
+    aciklama={`${site.kurulusYili}'ten beri Ankara Ulus'taki ofisimizden umre, hac ve yurtdışı turları düzenliyoruz.`}
+  />
+
+  <section class="bolum">
+    <div class="kap iki-sutun">
+      <div class="metin" style="font-size: 19px">
+        <h2>Biz kimiz?</h2>
+        <p>Turva Travel, {site.kurulusYili} yılında Ankara'da, kutsal topraklara yapılan yolculuğu herkes için sade, güvenilir ve huzurlu kılmak amacıyla kuruldu. Ulus'taki ofisimizden umre ve hac organizasyonlarının yanı sıra İslam tarihinin ve kültürünün izini süren yurtdışı turları düzenliyoruz.</p>
+        <p>Misafirlerimizin önemli bir kısmı umreye ilk kez gidiyor; aralarında yaşlı ya da yürümekte zorlanan yakınlarıyla yola çıkan aileler de var. Bu yüzden işimizin merkezine üç şeyi koyuyoruz: her adımı açıkça anlatmak, fiyatı baştan net söylemek ve yolculuk boyunca her an ulaşılabilir olmak.</p>
+        <p>Umre programlarımızı Meva Tur güvencesiyle düzenliyoruz. Hac ve yurtdışı turlarında da güvendiğimiz anlaşmalı acentalarla çalışıyor, kayıttan dönüşe kadar misafirlerimizin tek muhatabı olarak süreci baştan sona takip ediyoruz.</p>
+      </div>
+      <Foto dosya="medine-mescid-i-nebevi" aciklama="Medine, Mescid-i Nebevi" class="harita" konum="center 70%" />
+    </div>
+  </section>
+
+  <section class="bolum zemin-krem" aria-labelledby="h-neler">
+    <div class="kap">
+      <div class="bolum-bas"><span class="ust-baslik">Neler yapıyoruz</span><h2 id="h-neler">Hizmetlerimiz</h2></div>
+      <ul class="deger-grid">
+        <li>
+          <h3>Umre turları</h3>
+          <p>Yıl boyunca farklı dönemlerde, Mekke ve Medine'nin yanında programına göre Taif ve Bedir ziyaretlerini de kapsayan umre programları. Kafilelerimize bay ve bayan hocalarımız baştan sona eşlik eder.</p>
+          <a class="metin-link" href="/umre-turlari/">Umre programları <Ikon ad="ok" /></a>
+        </li>
+        <li>
+          <h3>Hac organizasyonu</h3>
+          <p>Kayıt dönemleri ve kura süreci hakkında bilgilendiriyor, belge hazırlığından yolculuk öncesi hazırlık toplantısına kadar her adımda yanınızda oluyoruz.</p>
+          <a class="metin-link" href="/hac/">Hac için bilgi alın <Ikon ad="ok" /></a>
+        </li>
+        <li>
+          <h3>Yurtdışı turları</h3>
+          <p>Kudüs ve Ürdün, Irak, Balkanlar, Mısır, Suudi Arabistan ile Tanzanya ve Zanzibar'a; tarih, kültür ve inanç mekânlarını bir arada gezdiğimiz turlar.</p>
+          <a class="metin-link" href="/yurtdisi-turlari/">Yurtdışı turları <Ikon ad="ok" /></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="h-degerler">
+    <div class="kap">
+      <div class="bolum-bas"><span class="ust-baslik">Nasıl çalışıyoruz</span><h2 id="h-degerler">Üç ilkemiz</h2></div>
+      <ul class="deger-grid">
+        <li><h3>Açıklık</h3><p>Fiyatı, neyin dahil neyin hariç olduğunu ve konaklama bilgilerini kayıttan önce açıkça söyleriz. Sonradan çıkan sürpriz ödeme olmaz.</p></li>
+        <li><h3>Özen</h3><p>Yaşlı ve ilk kez giden misafirlerimizin ihtiyaçlarını önceden konuşur, programı buna göre planlarız.</p></li>
+        <li><h3>Ulaşılabilirlik</h3><p>Yolculuk öncesinde ve boyunca hocalarımıza ve ekibimize her an ulaşabilirsiniz.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bolum zemin-krem" aria-labelledby="h-belgeler">
+    <div class="kap iki-sutun">
+      <div style="display: grid; gap: 20px; min-width: 0">
+        <span class="ust-baslik">Resmî bilgiler</span>
+        <h2 id="h-belgeler">Şirket ve belge bilgilerimiz</h2>
+        <dl class="bilgi-tablo">
+          <div><dt>Ticari unvan</dt><dd>{site.unvan}</dd></div>
+          <div><dt>Vergi dairesi</dt><dd>{site.vergiDairesi}</dd></div>
+          <div><dt>Vergi numarası</dt><dd>{site.vergiNo}</dd></div>
+          <div><dt>MERSİS numarası</dt><dd><Ekle deger={site.mersisNo} /></dd></div>
+          <div><dt>TÜRSAB belge no</dt><dd><Ekle deger={site.tursabBelgeNo} />{site.tursabGrup && ` (${site.tursabGrup} grubu)`}</dd></div>
+          <div><dt>Kuruluş yılı</dt><dd>{site.kurulusYili}</dd></div>
+          <div><dt>Adres</dt><dd><Ekle deger={site.adres} /></dd></div>
+        </dl>
+      </div>
+      <div class="belge-grid">
+        <article class="belge">
+          <Foto kod="F13" aciklama="TÜRSAB belgesinin taranmış hali" />
+          <div class="belge-ic"><h3>TÜRSAB belgesi</h3><p style="color: var(--tas)">Belge no: <Ekle deger={site.tursabBelgeNo} /></p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="h-ofis">
+    <div class="kap iki-sutun">
+      <div style="display: grid; gap: 16px; min-width: 0; align-content: start">
+        <span class="ust-baslik">Ofisimiz</span>
+        <h2 id="h-ofis">Çayımızı içmeye bekleriz</h2>
+        <p style="font-family: var(--font-metin); font-size: 19px; line-height: 1.7; max-width: 34rem">Programları yüz yüze konuşmak isterseniz Ulus'taki ofisimize uğrayabilirsiniz. Gelmeden önce aramanız, sizi beklerken hazırlıklı olmamızı sağlar.</p>
+        <div class="btn-satir">
+          <a class="btn btn-ana" href={waLink(mesaj)} data-wa={mesaj}><Ikon ad="wa" />WhatsApp'tan yazın</a>
+          <a class="btn btn-cizgi" href={telLink()} data-tel><Ikon ad="tel" />Hemen arayın</a>
+          {instagramUrl && <a class="btn btn-cizgi" href={instagramUrl} target="_blank" rel="noopener"><Ikon ad="instagram" />Instagram</a>}
+        </div>
+      </div>
+      {site.adres && (
+        <div class="harita-kart">
+          <svg class="harita-desen" aria-hidden="true" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><path d="M0 40 H400 M0 110 H400 M0 180 H400 M60 0 V220 M170 0 V220 M290 0 V220 M0 0 L400 220 M400 30 L120 220" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+          <span class="ust-baslik">Adres</span>
+          <address>{site.adres}</address>
+          <div class="btn-satir">
+            {site.haritaLinki && <a class="btn btn-kum btn-kucuk" href={site.haritaLinki} target="_blank" rel="noopener"><Ikon ad="konum" />Google Haritalar'da açın</a>}
+            {site.yolTarifiLinki && <a class="btn btn-beyaz-cizgi btn-kucuk" href={site.yolTarifiLinki} target="_blank" rel="noopener">Yol tarifi alın <Ikon ad="ok" /></a>}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</Temel>

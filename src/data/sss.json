@@ -1,0 +1,24 @@
+{
+  "sorular": [
+    {
+      "soru": "Fiyata neler dahil?",
+      "cevap": "Gidiş-dönüş uçak bileti, otel konaklaması, yemekler, havalimanı ve şehirler arası transferler, programdaki tüm ziyaretler, hoca eşliği ve rehber kulaklık sistemi fiyata dahildir. Hariç olan kalemler her programın sayfasında ayrıca yazar."
+    },
+    {
+      "soru": "Oda tipine göre fiyat neden değişiyor?",
+      "cevap": "Fiyatlar kişi başıdır. Odada kalan kişi sayısı arttıkça kişi başı fiyat düşer: 4 kişilik oda en uygun, 2 kişilik oda en yüksek fiyatlıdır. Aileniz ya da yakınlarınızla aynı odada kalmak isterseniz kayıt sırasında belirtmeniz yeterli."
+    },
+    {
+      "soru": "Umre için hangi belgeler gerekiyor?",
+      "cevap": "Dönüş tarihinden sonra en az 6 ay geçerli bir pasaport, vesikalık fotoğraf ve menenjit aşısı istenir. Vize başvurusunda size yol gösteririz. Ayrıntılı listeyi Umre Rehberi sayfamızda bulabilirsiniz."
+    },
+    {
+      "soru": "Yaşlı ya da yürümekte zorlanan yakınım katılabilir mi?",
+      "cevap": "Evet. Kayıt sırasında durumu bize iletirseniz otel seçimini ve ziyaret planını buna göre konuşuruz. Tekerlekli sandalye gibi ihtiyaçların önceden planlanması gerekir."
+    },
+    {
+      "soru": "Kayıt ve ödeme nasıl yapılıyor?",
+      "cevap": "WhatsApp'tan yazmanız ya da bizi aramanız yeterli. Program, oda tipi ve kişi sayısını birlikte belirleriz."
+    }
+  ]
+}

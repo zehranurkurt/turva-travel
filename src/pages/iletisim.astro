@@ -1,0 +1,55 @@
+---
+import Temel from "../layouts/Temel.astro";
+import SayfaBasligi from "../components/SayfaBasligi.astro";
+import TalepFormu from "../components/TalepFormu.astro";
+import Ekle from "../components/Ekle.astro";
+import Ikon from "../components/Ikon.astro";
+import { site, instagramUrl, waLink, telLink } from "../lib/veri";
+
+const yol = [{ ad: "Ana Sayfa", url: "/" }, { ad: "İletişim" }];
+const mesaj = "Merhaba, bilgi almak istiyorum.";
+---
+<Temel
+  baslik="İletişim"
+  aciklama={`${site.marka} iletişim bilgileri: WhatsApp, telefon, e-posta ve adres. Umre, hac ve yurtdışı turları için bize ulaşın.`}
+  yol={yol}
+>
+  <SayfaBasligi
+    yol={yol}
+    ustBaslik="İletişim"
+    baslik="Size nasıl ulaşalım?"
+    aciklama="En hızlı yol WhatsApp. Dilerseniz arayın, e-posta gönderin ya da formu doldurun; biz sizi arayalım."
+  />
+
+  <section class="bolum zemin-krem">
+    <div class="kap iki-sutun">
+      <div style="display: grid; gap: 20px; min-width: 0">
+        <div class="kanal-grid">
+          <div class="kanal">
+            <Ikon ad="wa" /><h2>WhatsApp</h2><p><Ekle deger={site.telefonGorunen} /></p>
+            <a class="btn btn-ana btn-kucuk" href={waLink(mesaj)} data-wa={mesaj}>Yazın</a>
+          </div>
+          <div class="kanal">
+            <Ikon ad="tel" /><h2>Telefon</h2><p><Ekle deger={site.telefonGorunen} /></p>
+            <a class="btn btn-cizgi btn-kucuk" href={telLink()} data-tel>Arayın</a>
+          </div>
+          <div class="kanal"><Ikon ad="posta" /><h2>E-posta</h2><p>{site.eposta ? <a href={`mailto:${site.eposta}`}>{site.eposta}</a> : <Ekle />}</p></div>
+          <div class="kanal"><Ikon ad="instagram" /><h2>Instagram</h2><p>{instagramUrl ? <a href={instagramUrl} target="_blank" rel="noopener">@{site.instagram}</a> : <Ekle />}</p></div>
+          {!site.adres && <div class="kanal"><Ikon ad="konum" /><h2>Adres</h2><p><Ekle etiket="açık adres" /></p></div>}
+        </div>
+        {site.adres && (
+          <div class="harita-kart">
+            <svg class="harita-desen" aria-hidden="true" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><path d="M0 40 H400 M0 110 H400 M0 180 H400 M60 0 V220 M170 0 V220 M290 0 V220 M0 0 L400 220 M400 30 L120 220" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+            <span class="ust-baslik">Ofisimiz</span>
+            <address>{site.adres}</address>
+            <div class="btn-satir">
+              {site.haritaLinki && <a class="btn btn-kum btn-kucuk" href={site.haritaLinki} target="_blank" rel="noopener"><Ikon ad="konum" />Google Haritalar'da açın</a>}
+              {site.yolTarifiLinki && <a class="btn btn-beyaz-cizgi btn-kucuk" href={site.yolTarifiLinki} target="_blank" rel="noopener">Yol tarifi alın <Ikon ad="ok" /></a>}
+            </div>
+          </div>
+        )}
+      </div>
+      <TalepFormu konu="İletişim" cizgili />
+    </div>
+  </section>
+</Temel>

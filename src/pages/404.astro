@@ -1,0 +1,17 @@
+---
+import Temel from "../layouts/Temel.astro";
+import Ikon from "../components/Ikon.astro";
+---
+<Temel baslik="Sayfa bulunamadı" aciklama="Aradığınız sayfa bulunamadı." indekslenmesin>
+  <section class="bolum">
+    <div class="kap bos-sayfa">
+      <span class="ust-baslik">404</span>
+      <h1 style="font-size: clamp(32px, 4.6vw, 48px)">Aradığınız sayfa bulunamadı</h1>
+      <p style="font-size: 19px; color: var(--tas); max-width: 36rem">Sayfa taşınmış ya da kaldırılmış olabilir. Umre programlarımıza göz atabilir ya da bize yazabilirsiniz.</p>
+      <div class="btn-satir">
+        <a class="btn btn-ana" href="/umre-turlari/">Umre programlarını görün <Ikon ad="ok" /></a>
+        <a class="btn btn-cizgi" href="/">Ana sayfaya dönün</a>
+      </div>
+    </div>
+  </section>
+</Temel>

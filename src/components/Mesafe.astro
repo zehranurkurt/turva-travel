@@ -1,0 +1,11 @@
+---
+import { yurumeDakika } from "../lib/veri";
+interface Props { m: number; aciklama: string }
+const { m, aciklama } = Astro.props;
+const oran = Math.min(m, 500) / 500;
+---
+<div class="mesafe">
+  <div class="mesafe-ust"><strong>~{m} m</strong><span>{aciklama}, yaklaşık {yurumeDakika(m)} dk</span></div>
+  <div class="mesafe-hat" style={`--oran: ${oran}`} aria-hidden="true"></div>
+  <div class="mesafe-olcek" aria-hidden="true"><span>0 m</span><span>250 m</span><span>500 m</span></div>
+</div>

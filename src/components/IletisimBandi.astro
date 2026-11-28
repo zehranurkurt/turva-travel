@@ -1,0 +1,27 @@
+---
+import { site, waLink, telLink } from "../lib/veri";
+import Ikon from "./Ikon.astro";
+import Ekle from "./Ekle.astro";
+import TalepFormu from "./TalepFormu.astro";
+interface Props { konu?: string; secili?: string; waMesaj?: string }
+const { konu = "Genel", secili, waMesaj = "Merhaba, umre programlarınız hakkında bilgi almak istiyorum." } = Astro.props;
+---
+<section class="bolum zemin-lacivert" id="iletisim" aria-labelledby="iletisim-baslik">
+  <div class="kap iletisim-grid">
+    <div class="iletisim-sol">
+      <span class="ust-baslik">İletişim</span>
+      <h2 id="iletisim-baslik">Bize yazın, yolculuğunuzu birlikte planlayalım</h2>
+      <p class="giris-yazi">En hızlı yol WhatsApp. Dilerseniz arayın ya da formu doldurun, biz sizi arayalım.</p>
+      <div class="btn-satir">
+        <a class="btn btn-kum" href={waLink(waMesaj)} data-wa={waMesaj}><Ikon ad="wa" />WhatsApp'tan yazın</a>
+        <a class="btn btn-beyaz-cizgi" href={telLink()} data-tel><Ikon ad="tel" />Hemen arayın</a>
+      </div>
+      <dl class="bilgi-liste">
+        <div><Ikon ad="tel" /><span><dt>Telefon ve WhatsApp</dt><dd><Ekle deger={site.telefonGorunen} /></dd></span></div>
+        <div><Ikon ad="posta" /><span><dt>E-posta</dt><dd><Ekle deger={site.eposta} /></dd></span></div>
+        <div><Ikon ad="konum" /><span><dt>Adres</dt><dd><Ekle deger={site.adres} etiket="açık adres" /></dd></span></div>
+      </dl>
+    </div>
+    <TalepFormu konu={konu} secili={secili} />
+  </div>
+</section>

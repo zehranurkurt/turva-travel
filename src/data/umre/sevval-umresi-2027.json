@@ -1,0 +1,87 @@
+{
+  "baslik": "Şevval Umresi",
+  "kategori": "standart",
+  "ornek": false,
+  "oneCikan": true,
+  "taslakNotu": "Fiyatlar ve 14 günlük süre kesindir. Kesin gidiş-dönüş tarihleri ve gün gün program taslaktır.",
+  "gidis": "2027-03-13",
+  "donus": "2027-03-26",
+  "kisaAciklama": "Ramazan Bayramı'nın ardından, Mekke ve Medine'nin yanı sıra Taif ve Bedir'i de kapsayan, siyer araştırmacısı Nazım Fırat Balta rehberliğinde 14 günlük program.",
+  "konaklama": [
+    {
+      "otel": "medine-standart",
+      "gece": 4
+    },
+    {
+      "otel": "mekke-servisli",
+      "gece": 9
+    }
+  ],
+  "fiyatlar": {
+    "dortlu": 1400,
+    "uclu": 1450,
+    "ikili": 1550
+  },
+  "paraBirimi": "USD",
+  "fiyatNotlari": [
+    "Fiyatlar kişi başıdır.",
+    "Çocuk ve bebek fiyatı için bize sorun."
+  ],
+  "program": [
+    {
+      "gun": "1. Gün",
+      "baslik": "Medine'ye varış",
+      "aciklama": "Havalimanında siyer araştırmacısı Nazım Fırat Balta ve kafilemizle buluşuyoruz. Medine'ye varışta sizi karşılayıp otelinize yerleştiriyoruz. Akşam ilk namazımızı Mescid-i Nebevi'de kılıyoruz."
+    },
+    {
+      "gun": "2. Gün",
+      "baslik": "Medine ziyaretleri",
+      "aciklama": "Kuba Mescidi'nde namaz kılıyor, ardından Uhud Dağı, Okçular Tepesi, Hz. Hamza ve Uhud şehitlerini ziyaret ediyoruz. Gamame ve Amberiye mescitleriyle Hz. Ebubekir, Hz. Ömer ve Hz. Ali mescitlerini görüyoruz."
+    },
+    {
+      "gun": "3. Gün",
+      "baslik": "Bedir ziyareti",
+      "aciklama": "Bedir Savaşı'nın yaşandığı topraklara gidiyoruz. Bedir Şehitliği, Melekler Tepesi ve Ariş Mescidi'ni ziyaret edip akşam Medine'ye dönüyoruz."
+    },
+    {
+      "gun": "4. Gün",
+      "baslik": "Medine'de ibadet günleri",
+      "aciklama": "Vakit namazlarını Mescid-i Nebevi'de kılıyoruz. Ravza ziyareti için randevuları sizin adınıza alıyor, Efendimiz'in (s.a.v.) kabr-i şerifini ziyaret ediyoruz. Hocalarımızın sohbetleri devam ediyor."
+    },
+    {
+      "gun": "5. Gün",
+      "baslik": "İhram ve Mekke'ye geçiş",
+      "aciklama": "Otelde ihrama hazırlanıyoruz. Zülhuleyfe (Ebyar Ali) mikatında ihram namazını kılıp niyet ediyoruz. Mekke'ye varınca otelimize yerleşiyor, hocalarımız eşliğinde umremizi yapıyoruz: tavaf, sa'y ve tıraş."
+    },
+    {
+      "gun": "6. Gün",
+      "baslik": "Mekke ziyaretleri",
+      "aciklama": "Arafat, Müzdelife, Mina ve Cemarat'ı görüyoruz. Ardından Hira ve Sevr dağları, Cin, Raye ve Şecer mescitleri, Cennetü'l-Mualla, Şübeyke Mezarlığı ve Efendimiz'in (s.a.v.) doğduğu yeri ziyaret ediyoruz."
+    },
+    {
+      "gun": "7. Gün",
+      "baslik": "Taif ziyareti",
+      "aciklama": "Taif'e gidiyor, şehir turu yapıyor ve Abdullah bin Abbas Mescidi'ni ziyaret ediyoruz. Dönüşte dileyenler mikatta ihrama girip yeniden umre yapabilir."
+    },
+    {
+      "gun": "8–13. Gün",
+      "baslik": "Mekke'de ibadet günleri",
+      "aciklama": "Vakit namazları ve tavaflar için serbest zaman. Dileyenler Ten'im'deki Hz. Aişe Mescidi'nde ihrama girerek yeniden umre yapabilir. Hocalarımızın sohbetleri devam ediyor."
+    },
+    {
+      "gun": "14. Gün",
+      "baslik": "Veda tavafı ve dönüş",
+      "aciklama": "Veda tavafımızı yapıp Cidde Havalimanı'na geçiyoruz. Yurda dönüş."
+    }
+  ],
+  "dahil": [
+    "Gidiş-dönüş uçak bileti",
+    "Mekke'de servisli ekonomik otel, Medine'de Merkeziye bölgesinde yürüme mesafesinde otel",
+    "Sabah ve akşam açık büfe Türk yemekleri",
+    "Ulaşım ve transferler",
+    "Mekke, Taif, Bedir ve Medine ziyaretleri",
+    "Siyer araştırmacısı Nazım Fırat Balta rehberliği",
+    "Hanımlarla özel ilgilenen bayan hoca",
+    "Rehber kulaklık sistemi"
+  ]
+}

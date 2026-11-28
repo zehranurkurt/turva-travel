@@ -1,0 +1,141 @@
+---
+import Temel from "../../layouts/Temel.astro";
+import SayfaBasligi from "../../components/SayfaBasligi.astro";
+import TalepFormu from "../../components/TalepFormu.astro";
+import TarihHat from "../../components/TarihHat.astro";
+import Foto from "../../components/Foto.astro";
+import Ikon from "../../components/Ikon.astro";
+import type { YurtdisiTur } from "../../lib/veri";
+import { yurtdisiTurlar, waLink, fiyat, tlKarsilik, kurNotu, yil } from "../../lib/veri";
+
+export function getStaticPaths() {
+  return yurtdisiTurlar.map((tur) => ({ params: { slug: tur.slug }, props: { tur } }));
+}
+interface Props { tur: YurtdisiTur }
+const { tur } = Astro.props;
+const yol = [{ ad: "Ana Sayfa", url: "/" }, { ad: "Yurtdışı Turları", url: "/yurtdisi-turlari/" }, { ad: tur.baslik }];
+const mesaj = `Merhaba, ${tur.baslik} hakkında bilgi almak istiyorum.`;
+const digerleri = yurtdisiTurlar.filter((t) => t.slug !== tur.slug);
+const fiyatYazi = tur.enDusukFiyat === null ? "" :
+  tur.fiyatlar.length > 1 ? `${fiyat(tur.enDusukFiyat, tur.paraBirimi)}'dan başlayan` : fiyat(tur.enDusukFiyat, tur.paraBirimi);
+---
+<Temel
+  baslik={tur.baslik}
+  aciklama={`${tur.baslik}: ${tur.sehirler.join(", ")}. ${tur.kisaAciklama}${fiyatYazi ? ` Kişi başı ${fiyatYazi}.` : ""}`}
+  yol={yol}
+  waMesaj={mesaj}
+  gorsel={tur.fotolar[0]?.dosya}
+  gorselAciklama={tur.fotolar[0]?.aciklama ?? tur.baslik}
+>
+  <SayfaBasligi yol={yol} ustBaslik="Yurtdışı turu" baslik={tur.baslik} aciklama={tur.kisaAciklama}>
+    <div class="tur-meta">
+      <span class="kalkis"><Ikon ad="konum" />{tur.sehirler.join(" · ")}</span>
+      <span class="kalkis"><Ikon ad="saat" />{tur.sure}</span>
+      {tur.ornek && <span class="ornek">Örnek program</span>}
+    </div>
+  </SayfaBasligi>
+
+  <section class="bolum">
+    <div class="kap rota-detay-grid">
+      <div style="display: grid; gap: 40px; min-width: 0">
+        <div class="foto-galeri">
+          <Foto dosya={tur.fotolar[0]?.dosya} aciklama={tur.fotolar[0]?.aciklama ?? tur.baslik} oncelikli sizes="(min-width: 980px) 60vw, 100vw" />
+          {tur.fotolar.length > 1 && (
+            <div class:list={["foto-galeri-alt", { iki: tur.fotolar.length > 2 }]}>
+              {tur.fotolar.slice(1).map((f) => <Foto dosya={f.dosya} aciklama={f.aciklama} sizes={tur.fotolar.length > 2 ? "(min-width: 980px) 30vw, (min-width: 640px) 50vw, 100vw" : "(min-width: 980px) 60vw, 100vw"} />)}
+            </div>
+          )}
+        </div>
+        <p style="font-family: var(--font-metin); font-size: 19px; line-height: 1.7; max-width: 42rem">{tur.aciklama}</p>
+
+        {tur.onecikanlar.length > 0 && (
+          <div style="display: grid; gap: 16px">
+            <h2 style="font-size: 28px">Öne çıkanlar</h2>
+            <ul class="isaret-liste evet">{tur.onecikanlar.map((o) => <li><Ikon ad="tik" />{o}</li>)}</ul>
+          </div>
+        )}
+
+        {tur.guzergah.length > 0 && (
+          <div style="display: grid; gap: 16px">
+            <h2 style="font-size: 28px">Güzergâh</h2>
+            <ol class="yd-guzergah">{tur.guzergah.map((g) => <li>{g}</li>)}</ol>
+            {tur.konaklama && <p class="yd-konaklama"><Ikon ad="otel" />Konaklama: {tur.konaklama}</p>}
+          </div>
+        )}
+
+        {tur.program.length > 0 && (
+          <div style="display: grid; gap: 20px">
+            <h2 style="font-size: 28px">{tur.ornek ? "Örnek program" : "Gün gün program"}</h2>
+            <ol class="gun-liste">{tur.program.map((g) => <li><small>{g.gun}</small><h3>{g.baslik}</h3><p>{g.aciklama}</p></li>)}</ol>
+            {tur.ornek && <p class="taslak-notu" style="margin-top: 0"><Ikon ad="bilgi" /><span>Program örnektir. Kesin program ve fiyatı talebiniz üzerine iletiyoruz.</span></p>}
+          </div>
+        )}
+
+        {tur.tanitim.length > 0 && (
+          <div style="display: grid; gap: 20px">
+            <h2 style="font-size: 28px">Gezilecek yerler</h2>
+            <div class="yd-tanitim">
+              {tur.tanitim.map((b) => <div><h3>{b.baslik}</h3><p>{b.metin}</p></div>)}
+            </div>
+          </div>
+        )}
+
+        {(tur.dahil.length > 0 || tur.haric.length > 0) && (
+          <div style="display: grid; gap: 20px">
+            <h2 style="font-size: 28px">Fiyata dahil olanlar ve olmayanlar</h2>
+            <div class="dahil-grid">
+              {tur.dahil.length > 0 && <div><h3>Fiyata dahil</h3><ul class="isaret-liste evet">{tur.dahil.map((d) => <li><Ikon ad="tik" />{d}</li>)}</ul></div>}
+              {tur.haric.length > 0 && <div><h3>Fiyata dahil değil</h3><ul class="isaret-liste hayir">{tur.haric.map((d) => <li><Ikon ad="carpi" />{d}</li>)}</ul></div>}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div style="display: grid; gap: 16px; min-width: 0">
+        <aside class="yd-kutu" aria-label="Tarihler ve fiyat">
+          <h2>Tarihler</h2>
+          {tur.yaklasanTarihler.length > 0 ? (
+            <ul class="yd-tarihler">
+              {tur.yaklasanTarihler.map((d) => (
+                <li>
+                  {d.etiket && <span class="yd-etiket">{d.etiket} {yil(d.gidis)}</span>}
+                  <TarihHat gidis={d.gidis} donus={d.donus} gun={d.gun} />
+                </li>
+              ))}
+            </ul>
+          ) : <p>Yeni tarihler için bize sorun.</p>}
+          <div class="yd-fiyat">
+            <small>Kişi başı</small>
+            {fiyatYazi ? <strong>{fiyatYazi}</strong> : <strong>Fiyat için bize sorun</strong>}
+            {tur.enDusukFiyat !== null && tlKarsilik(tur.enDusukFiyat, tur.paraBirimi) && <span class="tl">{tlKarsilik(tur.enDusukFiyat, tur.paraBirimi)}{tur.fiyatlar.length > 1 && "'dan başlayan"}</span>}
+          </div>
+          {tur.fiyatlar.length > 1 && <p class="yd-not">Fiyat oda tipine göre değişir.</p>}
+          {tur.notlar.map((n) => <p class="yd-not">{n}</p>)}
+          {tur.enDusukFiyat !== null && tur.paraBirimi !== "TRY" && <p class="yd-not">{kurNotu}</p>}
+          <a class="btn btn-ana" href={waLink(mesaj)} data-wa={mesaj}><Ikon ad="wa" />WhatsApp'tan sorun</a>
+        </aside>
+        <TalepFormu
+          konu={`Yurtdışı: ${tur.baslik}`}
+          baslik="Bilgi ve ön kayıt"
+          aciklama="Formu doldurun, sizi arayıp ayrıntıları iletelim."
+          secili={`Yurtdışı: ${tur.baslik}`}
+          cizgili
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum zemin-krem" aria-labelledby="h-diger">
+    <div class="kap">
+      <div class="bolum-bas"><h2 id="h-diger">Diğer yurtdışı turlarımız</h2></div>
+      <div class="otel-grid">
+        {digerleri.map((t) => (
+          <article class="rota">
+            <Foto dosya={t.fotolar[0]?.dosya} aciklama={t.fotolar[0]?.aciklama ?? t.baslik} sizes="(min-width: 980px) 33vw, (min-width: 560px) 50vw, 100vw" />
+            <div class="rota-ic"><h3>{t.baslik}</h3><p>{t.kisaAciklama}</p><a class="metin-link" href={t.url}>Detayları görün <Ikon ad="ok" /></a></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Temel>

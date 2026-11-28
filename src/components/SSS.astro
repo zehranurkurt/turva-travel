@@ -1,0 +1,17 @@
+---
+import Ikon from "./Ikon.astro";
+interface Props { liste: { soru: string; cevap: string }[] }
+const { liste } = Astro.props;
+---
+<div class="sss-liste">
+  {liste.map((s, i) => (
+    <details open={i === 0}>
+      <summary>{s.soru}<Ikon ad="arti" /></summary>
+      <p>
+        {s.cevap.split("[EKLE]").map((parca, j, dizi) => (
+          <Fragment>{parca}{j < dizi.length - 1 && <span class="ekle">EKLE</span>}</Fragment>
+        ))}
+      </p>
+    </details>
+  ))}
+</div>

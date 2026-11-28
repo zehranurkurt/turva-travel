@@ -1,0 +1,171 @@
+---
+import Temel from "../layouts/Temel.astro";
+import Ikon from "../components/Ikon.astro";
+import Ekle from "../components/Ekle.astro";
+import Foto from "../components/Foto.astro";
+import TarihHat from "../components/TarihHat.astro";
+import ProgramKarti from "../components/ProgramKarti.astro";
+import SSS from "../components/SSS.astro";
+import IletisimBandi from "../components/IletisimBandi.astro";
+import {
+  site, oneCikanTurlar, siradakiTur, sss, yurtdisiTurlar,
+  kategoriAdi, fiyat, tlKarsilik, yil, waLink, telLink, instagramUrl,
+} from "../lib/veri";
+
+const ld = [{
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  name: site.marka,
+  legalName: site.unvan,
+  url: `https://${site.alanAdi}/`,
+  logo: `https://${site.alanAdi}/logo/turva-ikon-512.png`,
+  foundingDate: String(site.kurulusYili),
+  ...(site.telefon ? { telephone: site.telefon } : {}),
+  ...(site.eposta ? { email: site.eposta } : {}),
+  ...(site.adres ? { address: { "@type": "PostalAddress", streetAddress: "Hacıbayram Mah. Hükümet Cad. No:5/52 Altın Nur İş Merkezi", addressLocality: "Altındağ", addressRegion: "Ankara", addressCountry: "TR" } } : {}),
+  ...(site.haritaLinki ? { hasMap: site.haritaLinki } : {}),
+  ...(instagramUrl ? { sameAs: [instagramUrl] } : {}),
+}];
+---
+<Temel
+  baslik="Turva Travel | Umre, Hac ve Yurtdışı Turları"
+  tamBaslik
+  aciklama="Umre turları: açık fiyatlar, bay ve bayan hoca eşliği, Mekke ve Medine'de Harem'e yakın oteller. Hac ve yurtdışı turları."
+  jsonLd={ld}
+>
+  <section class="giris zemin-lacivert" aria-labelledby="giris-baslik">
+    <div class="kap">
+      <div class="giris-grid">
+        <div class="giris-metin">
+          <span class="ust-baslik">Umre, hac ve yurtdışı turları</span>
+          <h1 id="giris-baslik">Umreye huzurla gidin, <em>gerisini bize bırakın.</em></h1>
+          <p class="giris-lead">Uçuş, konaklama, transfer ve ziyaretleri tek elden planlıyoruz. Bay ve bayan hocalarımız kafilenize baştan sona eşlik ediyor. Size yalnızca ibadetinize odaklanmak kalıyor.</p>
+          <div class="btn-satir">
+            <a class="btn btn-kum" href={waLink("Merhaba, umre programlarınız hakkında bilgi almak istiyorum.")} data-wa="Merhaba, umre programlarınız hakkında bilgi almak istiyorum."><Ikon ad="wa" />WhatsApp'tan yazın</a>
+            <a class="btn btn-beyaz-cizgi" href={telLink()} data-tel><Ikon ad="tel" />Hemen arayın</a>
+          </div>
+        </div>
+
+        <div class="giris-gorsel">
+          <Foto dosya="medine-mescid-i-nebevi" aciklama="Medine, Mescid-i Nebevi" oncelikli konum="center 70%" />
+          {siradakiTur && (
+            <article class="kafile-karti" aria-label="Sıradaki kafile">
+              <div class="kafile-ust">
+                <span class="kafile-etiket">Sıradaki kafile</span>
+                <span class:list={["rozet", { standart: "rozet-standart", luks: "rozet-luks", ozel: "rozet-ozel" }[siradakiTur.kategori]]}>{kategoriAdi[siradakiTur.kategori]}</span>
+              </div>
+              <p class="kafile-baslik">{siradakiTur.baslik} {yil(siradakiTur.gidis)}</p>
+              <TarihHat gidis={siradakiTur.gidis} donus={siradakiTur.donus} gun={siradakiTur.gun} />
+              <div class="kafile-fiyat">
+                <p><small>4 kişilik odada</small><small>kişi başı</small></p>
+                <strong>{fiyat(siradakiTur.fiyatlar.dortlu, siradakiTur.paraBirimi)}<span class="tl">{tlKarsilik(siradakiTur.fiyatlar.dortlu, siradakiTur.paraBirimi)}</span></strong>
+              </div>
+              <a class="metin-link" href={siradakiTur.url}>Programı inceleyin <Ikon ad="ok" /></a>
+            </article>
+          )}
+        </div>
+      </div>
+
+      <ul class="guven" aria-label="Güvence">
+        <li><Ikon ad="kalkan" /><p><strong>TÜRSAB üyesi</strong><span>Belge no: <Ekle deger={site.tursabBelgeNo} /></span></p></li>
+        <li><Ikon ad="belge" /><p><strong>Meva Tur güvencesi</strong><span>Umre programlarımız Meva Tur güvencesiyle</span></p></li>
+        <li><Ikon ad="etiket" /><p><strong>Açık fiyat</strong><span>Kişi başı fiyatlar sitede yazılı</span></p></li>
+        <li><Ikon ad="hoca" /><p><strong>Bay ve bayan hoca</strong><span>Kafileye baştan sona eşlik</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bolum zemin-krem" id="programlar" aria-labelledby="program-baslik">
+    <div class="kap">
+      <div class="bolum-bas">
+        <span class="ust-baslik">Umre programları</span>
+        <h2 id="program-baslik">Yaklaşan umre programlarımız</h2>
+        <p class="giris-yazi">Fiyatlar kişi başıdır ve oda tipine göre değişir. Gün gün program ve oteller her programın kendi sayfasında.</p>
+      </div>
+      <div class="program-grid">
+        {oneCikanTurlar.map((t) => <ProgramKarti tur={t} />)}
+      </div>
+      <p class="tumu-link"><a class="btn btn-cizgi" href="/umre-turlari/">Tüm umre programlarını görün <Ikon ad="ok" /></a></p>
+    </div>
+  </section>
+
+  <section class="bolum zemin-lacivert" aria-labelledby="neden-baslik">
+    <div class="kap">
+      <div class="bolum-bas">
+        <span class="ust-baslik">Neden Turva</span>
+        <h2 id="neden-baslik">Umreyi bir tur olarak değil, bir ibadet yolculuğu olarak planlıyoruz</h2>
+      </div>
+      <ul class="neden-grid">
+        <li><span class="neden-ikon"><Ikon ad="organize" /></span><h3>Güvenilir iş ortakları</h3><p>Umre programlarımızı Meva Tur güvencesiyle, yurtdışı turlarımızı anlaşmalı acentalarımızla birlikte düzenliyoruz.</p></li>
+        <li><span class="neden-ikon"><Ikon ad="hoca" /></span><h3>Bay ve bayan hocalar</h3><p>İbadetlerinizi doğru ve rahat yapabilmeniz için kafileye bay ve bayan hocalarımız eşlik eder.</p></li>
+        <li><span class="neden-ikon"><Ikon ad="etiket" /></span><h3>Açık ve net fiyat</h3><p>Kişi başı fiyatlar sitede yazılı. Neyin dahil, neyin hariç olduğunu kayıttan önce bilirsiniz.</p></li>
+        <li><span class="neden-ikon"><Ikon ad="rota" /></span><h3>Kapsamlı ziyaret programı</h3><p>Mekke ve Medine'deki ziyaret yerlerinin yanında, programa göre Taif ve Bedir ziyaretleri de dahildir.</p></li>
+        <li><span class="neden-ikon"><Ikon ad="kulaklik" /></span><h3>Kalabalıkta da net duyun</h3><p>Rehber kulaklık sistemi sayesinde hocanızın anlattıklarını en kalabalık anda bile rahatça takip edersiniz.</p></li>
+        <li><span class="neden-ikon"><Ikon ad="saat" /></span><h3>Yolculuk boyunca yanınızda</h3><p>Evden çıktığınız andan dönüşünüze kadar 7/24 ulaşabileceğiniz bir ekip sizinle.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="alinti-bant" aria-label="Hadis-i Şerif">
+    <div class="kap">
+      <figure class="alinti">
+        <svg aria-hidden="true" style="color: var(--beyaz)"><use href="#sembol"/></svg>
+        <blockquote>"Bir umre, diğer umreye kadar olan günahlara kefarettir. Makbul haccın karşılığı ise ancak cennettir."</blockquote>
+        <figcaption>Hadis-i Şerif · Buhârî, Umre 1; Müslim, Hac 437</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bolum zemin-krem" aria-labelledby="diger-baslik">
+    <div class="kap">
+      <div class="bolum-bas">
+        <span class="ust-baslik">Hac ve yurtdışı</span>
+        <h2 id="diger-baslik">Hac ve yurtdışı turları</h2>
+        <p class="giris-yazi">Hac ve kültür turlarını güvendiğimiz anlaşmalı acentalarla düzenliyoruz. Talebinizi bize iletin, süreci baştan sona sizin adınıza takip edelim.</p>
+      </div>
+      <div class="diger-grid">
+        <article class="hac-kart">
+          <div class="hac-sol">
+            <span class="neden-ikon"><Ikon ad="kitap" /></span>
+            <h3>Hac organizasyonu</h3>
+            <p>Hac kayıt dönemleri, hazırlık süreci ve konaklama seçenekleri hakkında sizi bilgilendirir, başvurunuzu takip ederiz.</p>
+          </div>
+          <div class="hac-sag">
+          <ul>
+            <li><Ikon ad="tik" />Kayıt ve belge sürecinde yardım</li>
+            <li><Ikon ad="tik" />Konaklama ve program seçenekleri</li>
+            <li><Ikon ad="tik" />Tek muhatap: Turva ekibi</li>
+          </ul>
+          <a class="btn btn-kum" href="/hac/">Hac için bilgi alın <Ikon ad="ok" /></a>
+          </div>
+        </article>
+        <div class="rota-grid ana-rota">
+          {yurtdisiTurlar.slice(0, 6).map((t) => (
+            <article class="rota">
+              <Foto dosya={t.fotolar[0]?.dosya} aciklama={t.fotolar[0]?.aciklama ?? t.baslik} sizes="(min-width: 980px) 33vw, (min-width: 560px) 50vw, 100vw" />
+              <div class="rota-ic"><h3>{t.baslik}</h3><p>{t.kisaAciklama}</p><a class="metin-link" href={t.url}>Bilgi alın <Ikon ad="ok" /></a></div>
+            </article>
+          ))}
+        </div>
+        {yurtdisiTurlar.length > 6 && <p class="tumu-link" style="margin-top: 0"><a class="btn btn-cizgi" href="/yurtdisi-turlari/">Tüm yurtdışı turlarını görün ({yurtdisiTurlar.length}) <Ikon ad="ok" /></a></p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" id="sss" aria-labelledby="sss-baslik">
+    <div class="kap sss-grid">
+      <div class="sss-sol">
+        <span class="ust-baslik">Sık sorulanlar</span>
+        <h2 id="sss-baslik">Aklınızdaki sorular</h2>
+        <p>Sorunuzun cevabı burada yoksa bize yazın, hemen yanıtlayalım.</p>
+        <div class="btn-satir">
+          <a class="btn btn-ana" href={waLink("Merhaba, umre hakkında bir sorum var.")} data-wa="Merhaba, umre hakkında bir sorum var."><Ikon ad="wa" />Sorunuzu yazın</a>
+        </div>
+        <a class="metin-link" href="/hac-ve-umre-rehberi/"><Ikon ad="kitap" />Hac ve umre rehberini okuyun</a>
+      </div>
+      <SSS liste={sss} />
+    </div>
+  </section>
+
+  <IletisimBandi />
+</Temel>

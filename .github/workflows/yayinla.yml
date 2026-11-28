@@ -1,0 +1,46 @@
+# Siteyi derleyip GitHub Pages'te yayınlar.
+# - Yönetim panelinden (ya da elle) yapılan her değişiklikte
+# - Her gün iki kez otomatik: gidiş tarihi geçen turlar listeden kalkar, döviz kuru güncellenir
+name: Siteyi yayınla
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "5 21 * * *"  # Her gün 00:05 (Türkiye saati)
+    - cron: "0 13 * * 1-5" # Hafta içi 16:00 (TCMB kurları açıklandıktan sonra)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  yayinla:
+    needs: derle
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - id: yayin
+        uses: actions/deploy-pages@v4

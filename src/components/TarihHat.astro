@@ -1,0 +1,10 @@
+---
+import { tarihGunAy, tarihHaftaGunu } from "../lib/veri";
+interface Props { gidis: string; donus: string; gun: number }
+const { gidis, donus, gun } = Astro.props;
+---
+<div class="tarih-hat">
+  <p class="tarih"><small>Gidiş</small><strong>{tarihGunAy(gidis)}</strong><span>{tarihHaftaGunu(gidis)}</span></p>
+  <div class="sure"><b>{gun} gün</b></div>
+  <p class="tarih"><small>Dönüş</small><strong>{tarihGunAy(donus)}</strong><span>{tarihHaftaGunu(donus)}</span></p>
+</div>
