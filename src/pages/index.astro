@@ -1,7 +1,6 @@
 ---
 import Temel from "../layouts/Temel.astro";
 import Ikon from "../components/Ikon.astro";
-import Ekle from "../components/Ekle.astro";
 import Foto from "../components/Foto.astro";
 import TarihHat from "../components/TarihHat.astro";
 import ProgramKarti from "../components/ProgramKarti.astro";
@@ -67,7 +66,7 @@ const ld = [{
       </div>
 
       <ul class="guven" aria-label="Güvence">
-        <li><Ikon ad="kalkan" /><p><strong>TÜRSAB üyesi</strong><span>Belge no: <Ekle deger={site.tursabBelgeNo} /></span></p></li>
+        <li><Ikon ad="kalkan" /><p><strong>TÜRSAB üyesi</strong><span>{site.tursabBelgeNo ? `Belge no: ${site.tursabBelgeNo}` : "Türkiye Seyahat Acentaları Birliği"}</span></p></li>
         <li><Ikon ad="belge" /><p><strong>Meva Tur güvencesi</strong><span>Umre programlarımız Meva Tur güvencesiyle</span></p></li>
         <li><Ikon ad="etiket" /><p><strong>Açık fiyat</strong><span>Kişi başı fiyatlar sitede yazılı</span></p></li>
         <li><Ikon ad="hoca" /><p><strong>Bay ve bayan hoca</strong><span>Kafileye baştan sona eşlik</span></p></li>

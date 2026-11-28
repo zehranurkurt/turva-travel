@@ -2,7 +2,6 @@
 import Temel from "../layouts/Temel.astro";
 import SayfaBasligi from "../components/SayfaBasligi.astro";
 import Foto from "../components/Foto.astro";
-import Ekle from "../components/Ekle.astro";
 import Ikon from "../components/Ikon.astro";
 import { site, instagramUrl, waLink, telLink } from "../lib/veri";
 
@@ -77,18 +76,20 @@ const mesaj = "Merhaba, bilgi almak istiyorum.";
           <div><dt>Ticari unvan</dt><dd>{site.unvan}</dd></div>
           <div><dt>Vergi dairesi</dt><dd>{site.vergiDairesi}</dd></div>
           <div><dt>Vergi numarası</dt><dd>{site.vergiNo}</dd></div>
-          <div><dt>MERSİS numarası</dt><dd><Ekle deger={site.mersisNo} /></dd></div>
-          <div><dt>TÜRSAB belge no</dt><dd><Ekle deger={site.tursabBelgeNo} />{site.tursabGrup && ` (${site.tursabGrup} grubu)`}</dd></div>
+          {site.mersisNo && <div><dt>MERSİS numarası</dt><dd>{site.mersisNo}</dd></div>}
+          {site.tursabBelgeNo && <div><dt>TÜRSAB belge no</dt><dd>{site.tursabBelgeNo}{site.tursabGrup && ` (${site.tursabGrup} grubu)`}</dd></div>}
           <div><dt>Kuruluş yılı</dt><dd>{site.kurulusYili}</dd></div>
-          <div><dt>Adres</dt><dd><Ekle deger={site.adres} /></dd></div>
+          {site.adres && <div><dt>Adres</dt><dd>{site.adres}</dd></div>}
         </dl>
       </div>
-      <div class="belge-grid">
-        <article class="belge">
-          <Foto kod="F13" aciklama="TÜRSAB belgesinin taranmış hali" />
-          <div class="belge-ic"><h3>TÜRSAB belgesi</h3><p style="color: var(--tas)">Belge no: <Ekle deger={site.tursabBelgeNo} /></p></div>
-        </article>
-      </div>
+      {site.tursabBelgeGorsel && (
+        <div class="belge-grid">
+          <article class="belge">
+            <div class="foto foto-gercek"><img src={site.tursabBelgeGorsel} alt="TÜRSAB belgesi" loading="lazy" decoding="async" style="object-fit: contain; background: var(--beyaz)" /></div>
+            <div class="belge-ic"><h3>TÜRSAB belgesi</h3>{site.tursabBelgeNo && <p style="color: var(--tas)">Belge no: {site.tursabBelgeNo}</p>}</div>
+          </article>
+        </div>
+      )}
     </div>
   </section>
 

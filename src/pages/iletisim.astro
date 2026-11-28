@@ -18,7 +18,7 @@ const mesaj = "Merhaba, bilgi almak istiyorum.";
     yol={yol}
     ustBaslik="İletişim"
     baslik="Size nasıl ulaşalım?"
-    aciklama="En hızlı yol WhatsApp. Dilerseniz arayın, e-posta gönderin ya da formu doldurun; biz sizi arayalım."
+    aciklama={`En hızlı yol WhatsApp. Dilerseniz arayın${site.eposta ? ", e-posta gönderin" : ""} ya da formu doldurun; biz sizi arayalım.`}
   />
 
   <section class="bolum zemin-krem">
@@ -33,9 +33,8 @@ const mesaj = "Merhaba, bilgi almak istiyorum.";
             <Ikon ad="tel" /><h2>Telefon</h2><p><Ekle deger={site.telefonGorunen} /></p>
             <a class="btn btn-cizgi btn-kucuk" href={telLink()} data-tel>Arayın</a>
           </div>
-          <div class="kanal"><Ikon ad="posta" /><h2>E-posta</h2><p>{site.eposta ? <a href={`mailto:${site.eposta}`}>{site.eposta}</a> : <Ekle />}</p></div>
-          <div class="kanal"><Ikon ad="instagram" /><h2>Instagram</h2><p>{instagramUrl ? <a href={instagramUrl} target="_blank" rel="noopener">@{site.instagram}</a> : <Ekle />}</p></div>
-          {!site.adres && <div class="kanal"><Ikon ad="konum" /><h2>Adres</h2><p><Ekle etiket="açık adres" /></p></div>}
+          {site.eposta && <div class="kanal"><Ikon ad="posta" /><h2>E-posta</h2><p><a href={`mailto:${site.eposta}`}>{site.eposta}</a></p></div>}
+          {instagramUrl && <div class="kanal"><Ikon ad="instagram" /><h2>Instagram</h2><p><a href={instagramUrl} target="_blank" rel="noopener">@{site.instagram}</a></p></div>}
         </div>
         {site.adres && (
           <div class="harita-kart">

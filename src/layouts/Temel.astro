@@ -4,7 +4,6 @@ import { site, waLink, telLink, instagramUrl, ogAdi } from "../lib/veri";
 import Logo from "../components/Logo.astro";
 import IkonSeti from "../components/IkonSeti.astro";
 import Ikon from "../components/Ikon.astro";
-import Ekle from "../components/Ekle.astro";
 
 interface Props {
   baslik: string;            // Sayfa başlığı (marka adı otomatik eklenir)
@@ -173,10 +172,12 @@ const ayar = { whatsapp: site.whatsapp, telefon: site.telefon, formAnahtari: sit
       </div>
       <div>
         <h4>Belgeler</h4>
-        <div class="belgeler">
-          <div><b>TÜRSAB Belge No</b><span><Ekle deger={site.tursabBelgeNo} /></span></div>
-        </div>
-        <ul style="margin-top: 12px">
+        {site.tursabBelgeNo && (
+          <div class="belgeler">
+            <div><b>TÜRSAB Belge No</b><span>{site.tursabBelgeNo}</span></div>
+          </div>
+        )}
+        <ul style={site.tursabBelgeNo ? "margin-top: 12px" : undefined}>
           <li><a href="/kvkk-aydinlatma-metni/">KVKK Aydınlatma Metni</a></li>
           <li><a href="/cerez-politikasi/">Çerez Politikası</a></li>
         </ul>
@@ -289,8 +290,20 @@ const ayar = { whatsapp: site.whatsapp, telefon: site.telefon, formAnahtari: sit
       if (!alan("ad").value.trim() || !alan("telefon").value.trim()) { yaz("Lütfen adınızı ve telefon numaranızı yazın."); return; }
       if (alan("telefon").value.replace(/\D/g, "").length < 10) { yaz("Lütfen telefon numaranızı alan koduyla birlikte yazın."); return; }
       if (!alan("kvkk").checked) { yaz("Devam etmek için KVKK onay kutusunu işaretleyin."); return; }
+      // E-posta bağlantısı (Web3Forms anahtarı) yoksa yazılanlar hazır mesaj olarak WhatsApp'ta açılır.
       if (!ayar.formAnahtari) {
-        yaz("Form gönderimi henüz bağlanmadı. Lütfen WhatsApp'tan yazın ya da bizi arayın.");
+        if (!ayar.whatsapp) { yaz("Lütfen bizi telefonla arayın."); return; }
+        var satirlar = ["Merhaba, web sitesindeki formdan yazıyorum.", "Ad soyad: " + alan("ad").value.trim(), "Telefon: " + alan("telefon").value.trim()];
+        form.querySelectorAll("select").forEach(function (s) {
+          var etiket = form.querySelector('label[for="' + s.id + '"]');
+          satirlar.push((etiket ? etiket.textContent.trim() : s.name) + ": " + s.value);
+        });
+        var not = form.querySelector("textarea");
+        if (not && not.value.trim()) satirlar.push("Mesaj: " + not.value.trim());
+        var adres = "https://wa.me/" + ayar.whatsapp + "?text=" + encodeURIComponent(satirlar.join("\n"));
+        olay("Form gönderildi", { konu: form.querySelector("[name=Konu]").value, kanal: "WhatsApp" });
+        if (!window.open(adres, "_blank", "noopener")) location.href = adres;
+        yaz("WhatsApp açılıyor. Mesajınız hazır, göndermeniz yeterli.", true);
         return;
       }
       var veri = new FormData(form);

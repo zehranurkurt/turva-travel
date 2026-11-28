@@ -1,7 +1,8 @@
 ---
-// Değer boşsa sitede kesikli çerçeveli "EKLE" işareti gösterir.
+// Değer varsa yazar, boşsa hiçbir şey göstermez.
+// (Taslak aşamasında boş alanlar "EKLE" kutusu olarak görünüyordu; yayında gizlenir.)
 interface Props { deger?: string | number | null; etiket?: string }
-const { deger, etiket } = Astro.props;
+const { deger } = Astro.props;
 const bos = deger === undefined || deger === null || deger === "" || deger === 0;
 ---
-{bos ? <span class="ekle">{etiket ? `EKLE: ${etiket}` : "EKLE"}</span> : <Fragment>{deger}</Fragment>}
+{!bos && <Fragment>{deger}</Fragment>}

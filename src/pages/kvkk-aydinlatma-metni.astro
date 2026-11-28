@@ -1,7 +1,6 @@
 ---
 import Temel from "../layouts/Temel.astro";
 import SayfaBasligi from "../components/SayfaBasligi.astro";
-import Ekle from "../components/Ekle.astro";
 import { site } from "../lib/veri";
 const yol = [{ ad: "Ana Sayfa", url: "/" }, { ad: "KVKK Aydınlatma Metni" }];
 ---
@@ -14,15 +13,13 @@ const yol = [{ ad: "Ana Sayfa", url: "/" }, { ad: "KVKK Aydınlatma Metni" }];
   <section class="bolum">
     <div class="kap">
       <article class="metin" style="margin-inline: auto">
-        <p class="not-kutu"><strong>Taslak metin.</strong> Bu metin yayına alınmadan önce bir hukuk danışmanı tarafından kontrol edilmelidir.</p>
-
         <h2>1. Veri sorumlusu</h2>
         <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında veri sorumlusu <strong>{site.unvan}</strong>'dir ("Turva Travel").</p>
         <ul>
-          <li>Adres: <Ekle deger={site.adres} /></li>
+          {site.adres && <li>Adres: {site.adres}</li>}
           <li>Vergi dairesi ve numarası: {site.vergiDairesi} · {site.vergiNo}</li>
-          <li>MERSİS numarası: <Ekle deger={site.mersisNo} /></li>
-          <li>E-posta: <Ekle deger={site.kvkkEposta || site.eposta} /></li>
+          {site.mersisNo && <li>MERSİS numarası: {site.mersisNo}</li>}
+          {(site.kvkkEposta || site.eposta) && <li>E-posta: {site.kvkkEposta || site.eposta}</li>}
         </ul>
 
         <h2>2. İşlediğimiz kişisel veriler</h2>
@@ -64,7 +61,7 @@ const yol = [{ ad: "Ana Sayfa", url: "/" }, { ad: "KVKK Aydınlatma Metni" }];
         <p>KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, otomatik sistemlerle analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle uğradığınız zararın giderilmesini talep etme haklarına sahipsiniz.</p>
 
         <h2>8. Başvuru</h2>
-        <p>Haklarınıza ilişkin taleplerinizi yazılı olarak {site.adres ? `${site.adres} adresimize` : "adresimize"} ya da <Ekle deger={site.kvkkEposta || site.eposta} etiket="e-posta" /> adresine iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>
+        <p>Haklarınıza ilişkin taleplerinizi yazılı olarak {site.adres ? `${site.adres} adresimize` : "adresimize"} {(site.kvkkEposta || site.eposta) && `ya da ${site.kvkkEposta || site.eposta} e-posta adresine `}iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p>
       </article>
     </div>
   </section>

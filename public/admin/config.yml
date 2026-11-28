@@ -242,6 +242,7 @@ collections:
           - { label: Kuruluş yılı, name: kurulusYili, widget: number, value_type: int }
           - { label: TÜRSAB belge no, name: tursabBelgeNo, widget: string, required: false }
           - { label: TÜRSAB grubu, name: tursabGrup, widget: string, required: false, hint: "Örn. A" }
+          - { label: TÜRSAB belgesi görseli, name: tursabBelgeGorsel, widget: image, required: false, hint: "Taranmış belge. Yüklenince Hakkımızda sayfasında görünür." }
           - { label: "Telefon (arama için, +90 ile)", name: telefon, widget: string, hint: "Örn. +905054979506" }
           - { label: Telefon (sitede görünen), name: telefonGorunen, widget: string, hint: "Örn. +90 505 497 95 06" }
           - { label: "WhatsApp numarası (yalnızca rakam)", name: whatsapp, widget: string, hint: "Örn. 905054979506" }
